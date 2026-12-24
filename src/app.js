@@ -98,7 +98,7 @@ function buttons() {
   const song = byId[S.song], me = mine(S.song), sh = ABC.shift(song.key, me.semis);
   document.title = `${song.title} in ${ABC.spoken(sh.key)}`;
   $('song').querySelector('span').textContent = song.title;
-  $('credit').textContent = song.credits.map(c => c.replace(/^(Words|Tune): /, '')).join(' · ');
+  $('credit').textContent = song.credits.slice(0, 2).map(c => c.replace(/^(Words|Tune): /, '')).join(' · ');   // the setting is on the printed page
   for (const b of $('view').children) b.setAttribute('aria-pressed', b.dataset.view === S.view);
   $('keyname').innerHTML = `<small>Key</small>${ABC.spoken(sh.key)}`;
   $('keyname').setAttribute('aria-label', `Key of ${ABC.spoken(sh.key)}. Choose another`);
@@ -126,7 +126,7 @@ const book = $('book');
 $('song').onclick = () => {
   $('list').replaceChildren(...songs.map(s => {
     const b = document.createElement('button'), t = document.createElement('b'), c = document.createElement('span'), k = document.createElement('em');
-    t.textContent = s.title; c.textContent = s.credits.at(-1).replace(/^Tune: /, ''); k.textContent = ABC.spoken(ABC.shift(s.key, mine(s.id).semis).key);
+    t.textContent = s.title; c.textContent = s.credits.find(c => c.startsWith('Tune')).replace(/^Tune: /, ''); k.textContent = ABC.spoken(ABC.shift(s.key, mine(s.id).semis).key);
     b.setAttribute('aria-current', s.id === S.song); b.append(t, c, k); b.onclick = () => { book.close(); setSong(s.id); };
     return b;
   }));
@@ -171,7 +171,7 @@ document.addEventListener('keydown', e => {
 function forPaper() {
   const song = byId[S.song], me = mine(S.song), p = $('print'), by = song.credits;
   p.innerHTML = `<h1></h1><div class="by"><span></span><span></span></div>`;
-  p.querySelector('h1').textContent = song.title; [...p.querySelectorAll('span')].forEach((s, i) => { s.textContent = by[i] || ''; });
+  p.querySelector('h1').textContent = song.title; [...p.querySelectorAll('span')].forEach((s, i) => { s.textContent = i ? by.slice(1).join('. ') : by[0]; });
   p.insertAdjacentHTML('beforeend', Engrave.svg(song, { id: 'p', view: S.view === 'lead' ? 'lead' : 'piano', semis: me.semis, verses: versesOf(song, me), chords: S.chords, width: 716, height: 880, measure, maxSpace: 9 }).html);
 }
 addEventListener('beforeprint', forPaper);

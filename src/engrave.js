@@ -48,10 +48,10 @@ function prepare(song, o) {
       seen[n.step] = n.alter;
     }
   }
-  // columns: everything that starts together
-  const cols = [];
-  for (const t of [...new Set(list.map(n => n.t))].sort((a, b) => a - b)) {
-    const c = { t, notes: list.filter(n => n.t === t), l: 0, r: HEAD };
+  // columns: everything that starts together (a chord can change under a held tune, and needs a place of its own)
+  const cols = [], named = o.chords === false ? [] : song.chords.map(c => c.t);
+  for (const t of [...new Set([...list.map(n => n.t), ...named])].sort((a, b) => a - b)) {
+    const c = { t, notes: list.filter(n => n.t === t), l: 0, r: 0 }; if (c.notes.length) c.r = HEAD;
     for (const n of c.notes) { n.col = c; n.dx = 0; }
     for (const staff of ['treble', 'bass']) {
       const [a, b] = c.notes.filter(n => n.staff === staff && !n.rest);
@@ -114,6 +114,7 @@ function prepare(song, o) {
 // ---- how far apart the columns are ----
 // Walks the columns from bar i to bar j, giving each the room its length likes times f, and never less than its signs,
 // words and chord names need. Returns the columns' places, the bar lines' places and the total width.
+const CHORD_GAP = .3;                    // between two chord names, for each staff space of their size
 function space(P, i, j, f, T) {
   const { song, cols } = P, x = [], bars = [], t0 = song.bars[i].t0, t1 = song.bars[j - 1].t1;
   const a = P.at.get(t0), ends = T.lanes.map(() => -1e9); let chordEnd = -1e9, pos = 0, b = i, k = a;
@@ -126,13 +127,13 @@ function space(P, i, j, f, T) {
     const ch = T.chords.get(c.t); if (ch) at = Math.max(at, chordEnd);
     x.push(at);
     T.lanes.forEach((L, n) => { const y = L.get(c.t); if (y) ends[n] = at + y.off + y.w + y.gap; });
-    if (ch) chordEnd = at + ch.w + .85;
+    if (ch) chordEnd = at + ch.w + T.chd * CHORD_GAP;
     const next = cols[k + 1] && cols[k + 1].t < song.len ? cols[k + 1].t : song.len, d = next - c.t;
     pos = at + Math.max(natural(d) * f, c.r + .2);
     if (next === song.bars[b].t1) { pos = Math.max(pos - .35 * f, at + c.r + .45); bars.push(pos); b++; }
   }
   // the last word may reach a little past the last bar line, not off the page
-  const over = Math.max(0, chordEnd - .85 - pos, ...ends.map(e => e - pos - .5));
+  const over = Math.max(0, chordEnd - T.chd * CHORD_GAP - pos, ...ends.map(e => e - pos - .5));
   return { x, bars, w: pos, over, a };
 }
 function textSizes(P, o, lyr, chd) {
@@ -190,7 +191,7 @@ function breaks(N, n, w, good) {
 // o: view ('piano' or 'lead'), semis, verses [numbers from 0], chords, width and height in pixels, measure,
 //    minSpace and maxSpace (pixels a staff space may be), minLyric (pixels the words may be)
 function layout(song, o) {
-  const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = o.view === 'lead' ? 2.15 : 1.95;
+  const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = o.view === 'lead' ? 2.15 : 1.75;
   // the bar lines nearest the ends of phrases: a phrase that starts late in a bar leaves its first note or two behind
   const phraseEnds = new Set(song.phrases.map(p => {
     const k = song.bars.findIndex(b => p.t1 > b.t0 && p.t1 <= b.t1), b = song.bars[k];

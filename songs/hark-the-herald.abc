@@ -1,89 +1,90 @@
 X:4
 T:Hark! The Herald Angels Sing
 C:Words: Charles Wesley, 1739, alt.
-C:Tune: Mendelssohn, 1840; adapted by W. H. Cummings, 1855
+C:Tune: Mendelssohn, 1840
+C:Setting: William H. Cummings, 1857
 M:4/4
 L:1/4
-Q:1/4=104
-K:G
+Q:1/4=100
+K:F
 %%score {(S A) | (T B)}
 V:S clef=treble
 V:A clef=treble
 V:T clef=bass
 V:B clef=bass
 %
-[V:S] "G"D G G>"D"F | "G"G B "G/D"(B "D"A) |
+[V:S] "F"C F F3/2 "C"E/ | "F/A"F "F"A "F/C"(A "C"G) |
 w: Hark! the her-ald an-gels sing,_
 w: Christ, by high-est heav'n a-dored;_
 w: Hail the heav'n‑ born Prince of Peace!_
-[V:A] B, D D>D | D G G F |
-[V:T] G, B, B,>A, | B, D D D |
-[V:B] G, G, G,>D, | G, G, D, D, |
+[V:A] C C C3/2 C/ | C F (F E) |
+[V:T] A, A, A,3/2 G,/ | F, C C2 |
+[V:B] F, F, F, C, | A,, F,, C,2 |
 %
-[V:S] "G"d d d>"Am/C"c | "G/D"B "D7"A "G"B2 |
+[V:S] "F/A"c "Am"c "Bb"c3/2 B/ | "F/C"A "C"G "F"A2 |
 w: “Glo-ry to the new-born King;
 w: Christ, the ev-er-last-ing Lord;
 w: Hail the Sun of Right-eous-ness!
-[V:A] G G G>E | G F D2 |
-[V:T] B, B, B,>A, | D C B,2 |
-[V:B] G, G, G,>C, | D, D, G,2 |
+[V:A] F E D "Gm/Bb"G | F E F2 |
+[V:T] C C D D | C C C2 |
+[V:B] A,, A,, B,, B,, | C, C, F,2 |
 %
-[V:S] "G"D G G>"D"F | "G"G B "G/D"(B "D"A) |
+[V:S] "F"C F F3/2 "C"E/ | "Dm"F "F/C"A "G7/B"(A G) |
 w: Peace on earth, and mer-cy mild,_
 w: Late in time be-hold Him come,_
 w: Light and life to all He brings,_
-[V:A] B, D D>D | D G G F |
-[V:T] G, B, B,>A, | B, D D D |
-[V:B] G, G, G,>D, | G, G, D, D, |
+[V:A] C C C3/2 C/ | A, F F2 |
+[V:T] A, A, A,3/2 G,/ | F, C D2 |
+[V:B] F, F, F, C, | D, C, (=B,,3/2 G,,/) |
 %
-[V:S] "D"d "A/C#"A "D"A>F | "D/A"F "A7"E "D"D2 |
+[V:S] "Am"c "G/B"G "C"G3/2 E/ | "Fmaj7"E "G7"D "C"C2 |
 w: God and sin-ners rec-on-ciled!”
 w: Off-spring of the Vir-gin's womb.
 w: Ris'n with heal-ing in His wings.
-[V:A] F E F>D | D ^C A,2 |
-[V:T] A, A, A,>A, | A, G, F,2 |
-[V:B] D, ^C, D,>D, | A, A,, D,2 |
+[V:A] E D E3/2 C/ | C =B, C2 |
+[V:T] C D C3/2 G,/ | A, F, E,2 |
+[V:B] A,, =B,, C, E, | F, G,, C,2 |
 %
-[V:S] "G"d d d G | "C/E"c "G"B "G/D"(B "D"A) |
+[V:S] "C"c c c "F/A"F | "C7/E"B "F"A "F/C"(A "C"G) |
 w: Joy-ful, all ye na-tions, rise,_
 w: Veiled in flesh the God-head see;_
 w: Mild He lays His glo-ry by,_
-[V:A] G G G D | G G G F |
-[V:T] B, B, B, B, | C D D D |
-[V:B] G, G, G, G, | E, G, D, D, |
+[V:A] C C C F | G F (F E) |
+[V:T] C C C C | C C C2 |
+[V:B] C C C A, | E, F, C,2 |
 %
-[V:S] "G"d d d G | "C/E"c "G"B "G/D"(B "D"A) |
+[V:S] "C"c c c "F/A"F | "C7/E"B "F"A "F/C"(A "C"G) |
 w: Join the tri-umph of the skies;_
 w: Hail th'in-car-nate De-i-ty,_
 w: Born that man no more may die,_
-[V:A] G G G D | G G G F |
-[V:T] B, B, B, B, | C D D D |
-[V:B] G, G, G, G, | E, G, D, D, |
+[V:A] C C C F | G F (F E) |
+[V:T] C C C C | C C C2 |
+[V:B] C C C A, | E, F, C,2 |
 %
-[V:S] "C"e e e "G"d | "Am"c "G7"B "C"c2 |
+[V:S] "Bb"d d d c | "Gm/Bb"B "D"A "Gm"B2 |
 w: With th'an-gel-ic host pro-claim,
 w: Pleased as man with men to dwell,
 w: Born to raise the sons of earth,
-[V:A] G G G G | E =F E2 |
-[V:T] C C C B, | C D C2 |
-[V:B] C, C, C, G, | A, G, C,2 |
+[V:A] B B B A | G ^F G2 |
+[V:T] D D D D | D D D2 |
+[V:B] B,, B,, B,, B,, | B,, D, G,2 |
 %
-[V:S] "Am"A "D7"(B/c/) "G"d>G | "Em"G "D7"A "G"B2 |
+[V:S] "C7/Bb"G (A/B/) "F/A"c3/2 "F"F/ | "F/C"F "C"G "F"A2 |
 w: “Christ is_ born in Beth-le-hem!”
 w: Je-sus,_ our Em-man-u-el.
 w: Born to_ give them sec-ond birth.
-[V:A] E F G>D | E F D2 |
-[V:T] C A, B,>B, | B, C B,2 |
-[V:B] A, D, G,>G, | E, D, G,2 |
+[V:A] E E F3/2 C/ | C E F2 |
+[V:T] C C C3/2 A,/ | A, C C2 |
+[V:B] B, B, A, F, | C, C, F,2 |
 %
-[V:S] "C"e>e e "G"d | "Am"c "G7"B "C"c2 |
+[V:S] "Bb"d3/2 d/ d "F/A"c | "Gm"B "D/F#"A "Gm"B2 |
 w: Hark! the her-ald an-gels sing,
-[V:A] G>G G G | E =F E2 |
-[V:T] C>C C B, | C D C2 |
-[V:B] C,>C, C, G, | A, G, C,2 |
+[V:A] B B B A | G ^F G2 |
+[V:T] D D D C | B, A, B,2 |
+[V:B] B, B, B, A, | G, ^F, (G, "Gm7/F"=F,) |
 %
-[V:S] "Am"A "D7"(B/c/) "G"d>G | "G/D"G "D7"A "G"G2 |]
+[V:S] "C/E"G "C7/Bb"(A/B/) "F/A"c3/2 "F"F/ | "F/C"F "C7"G "F"F2 |]
 w: “Glo-ry_ to the new-born King!”
-[V:A] E F G>D | D F D2 |]
-[V:T] C A, B,>B, | B, C B,2 |]
-[V:B] A, D, G,>G, | D, D, G,2 |]
+[V:A] C E F3/2 F/ | C C C2 |]
+[V:T] C C C3/2 A,/ | A, B, A,2 |]
+[V:B] E, B, A, F, | C, C, F,2 |]

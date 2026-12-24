@@ -2,8 +2,9 @@ X:2
 T:Silent Night
 C:Words: Joseph Mohr, 1816; tr. John F. Young, 1859
 C:Tune: Stille Nacht, Franz Gruber, 1818
+C:Setting: Concordia Kinderchöre, 1908
 M:6/8
-L:1/8
+L:1/4
 Q:3/8=46
 K:Bb
 %%score {(S A) | (T B)}
@@ -12,50 +13,50 @@ V:A clef=treble
 V:T clef=bass
 V:B clef=bass
 %
-[V:S] "Bb"(F>G)F D3 | (F>G)F D3 |
+[V:S] "Bb"(F3/4G//)F/ D3/2 | (F3/4G//)F/ D3/2 |
 w: Si-_lent night, ho-_ly night,
 w: Si-_lent night, ho-_ly night,
 w: Si-_lent night, ho-_ly night,
-[V:A] (D>E)D B,3 | (D>E)D B,3 |
-[V:T] B,3 F,3 | B,3 F,3 |
-[V:B] B,,3 B,,3 | B,,3 B,,3 |
+[V:A] (D3/4E//)D/ B,3/2 | (D3/4E//)D/ B,3/2 |
+[V:T] F, F,/ F,3/2 | F, F,/ F,3/2 |
+[V:B] B,, B,,/ B,,3/2 | B,, B,,/ B,,3/2 |
 %
-[V:S] "F7"c2 c A3 | "Bb"B2 B F3 |
+[V:S] "F7"c c/ A3/2 | "Bb"B B/ F3/2 |
 w: All is calm, all is bright
 w: Shep-herds quake at the sight;
 w: Son of God, love's pure light
-[V:A] E2 E E3 | D2 D D3 |
-[V:T] A,2 A, C3 | B,2 B, B,3 |
-[V:B] F,2 F, F,3 | B,,2 B,, B,,3 |
+[V:A] E E/ E3/2 | D D/ D3/2 |
+[V:T] A, A,/ C3/2 | B, B,/ B,3/2 |
+[V:B] F, F,/ F,3/2 | B,, B,,/ B,,3/2 |
 %
-[V:S] "Eb"G2 G (B>A)G | "Bb"F>GF D3 |
+[V:S] "Eb"G G/ (B3/4A//)G/ | "Bb"F3/4G//F/ D3/2 |
 w: Round yon vir-_gin moth-er and Child.
 w: Glo-ries stream_ from heav-en a-far,
 w: Ra-diant beams_ from Thy ho-ly face
-[V:A] E2 E G>FE | D>ED B,3 |
-[V:T] B,3 B,3 | B,3 F,3 |
-[V:B] E,3 E,3 | B,,3 B,,3 |
+[V:A] E E/ (G3/4F//)E/ | D3/4E//D/ B,3/2 |
+[V:T] B, B,/ B, B,/ | B,3/4B,//B,/ B,3/2 |
+[V:B] E, E,/ E, E,/ | B,,3/4B,,//B,,/ B,,3/2 |
 %
-[V:S] "Eb"G2 G B>AG | "Bb"F>GF D3 |
+[V:S] "Eb"G G/ B3/4A//G/ | "Bb"F3/4G//F/ D3/2 |
 w: Ho-ly In-fant, so ten-der and mild,
 w: Heav'n-ly hosts_ sing Al-le-lu-ia;
 w: With the dawn_ of re-deem-ing grace,
-[V:A] E2 E G>FE | D>ED B,3 |
-[V:T] B,3 B,3 | B,3 F,3 |
-[V:B] E,3 E,3 | B,,3 B,,3 |
+[V:A] E E/ G3/4F//E/ | D3/4E//D/ B,3/2 |
+[V:T] B, B,/ B,3/4B,//B,/ | B,3/4B,//B,/ B,3/2 |
+[V:B] E, E,/ E,3/4E,//E,/ | B,,3/4B,,//B,,/ B,,3/2 |
 %
-[V:S] "F7"c2 c e>cA | "Bb"(B3 d3) |
+[V:S] "F7"c c/ e3/4c//A/ | "Bb"(B3/2 d3/2) |
 w: Sleep in heav-en-ly peace,_
 w: Christ the Sav-ior is born,_
 w: Je-sus, Lord, at Thy birth,_
-[V:A] E2 E F>EE | (D3 F3) |
-[V:T] A,2 A, A,>A,C | B,3 B,3 |
-[V:B] F,2 F, F,3 | B,,3 B,,3 |
+[V:A] F F/ F3/4F//F/ | F3 |
+[V:T] A, A,/ A,3/4A,//E/ | (D3/2 B,3/2) |
+[V:B] F, F,/ F,3/4F,//F,/ | B,3 |
 %
-[V:S] "Bb/F"(BF)D "F7"F>EC | "Bb"B,6 |]
+[V:S] "Bb/D"(B/F/)D/ "F7"F3/4E//C/ | "Bb"B,3 |]
 w: Sleep_ in heav-en-ly peace.
 w: Christ_ the Sav-ior is born!
 w: Je-_sus, Lord, at Thy birth.
-[V:A] (DD)B, C>CA, | B,6 |]
-[V:T] B,3 A,>A,F, | D,6 |]
-[V:B] F,3 F,3 | B,,6 |]
+[V:A] B, B,/ A,3/4A,//A,/ | B,3 |]
+[V:T] F, F,/ F,3/4F,//E,/ | D,3 |]
+[V:B] D, B,,/ F,,3/4F,,//F,,/ | B,,3 |]

@@ -2,6 +2,7 @@ X:3
 T:O Come, All Ye Faithful
 C:Words: Latin, 18th c.; tr. Frederick Oakeley, 1841
 C:Tune: Adeste Fideles, John F. Wade, c. 1743
+C:Setting: A Hymnal (Episcopal), 1916
 M:4/4
 L:1/4
 Q:1/4=100
@@ -12,66 +13,66 @@ V:A clef=treble
 V:T clef=bass
 V:B clef=bass
 %
-[V:S] "G"G | G2 D G | "D"A2 "D/F#"D2 |
+[V:S] "G"G | G2 D G | "D/F#"A2 D2 |
 w: O come, all ye faith-ful,
 w: Sing, choirs_ of an-gels,
 w: Yea, Lord,_ we greet Thee,
-[V:A] D | D2 B, D | D2 D2 |
-[V:T] B, | B,2 G, B, | F,2 A,2 |
-[V:B] G, | G,2 G, G, | D,2 F,2 |
+[V:A] D | D2 D D | D2 D2 |
+[V:T] B, | B,2 B, B, | A,2 A,2 |
+[V:B] G, | G,2 B, G, | F,2 F,2 |
 %
-[V:S] "G"B "D"A "G"B "C"c | "G"B2 "D"A
+[V:S] "G"B "D/F#"A "G"B "C"c | "G/D"B2 "D"A
 w: Joy-ful and tri-um-phant,
 w: Sing in ex-ul-ta-tion,
 w: Born this hap-py morn-ing;
-[V:A] G F G G | G2 F
-[V:T] D D D E | D2 D
-[V:B] G, D, G, C | G,2 D,
+[V:A] D D D E | D2 D
+[V:T] G, A, G, G, | G,2 F,
+[V:B] G, F, G, C, | D,2 D,
 %
-[V:S] "G/B"G | "Em"G2 "D"F "A/C#"E | "D"(F"A7/C#"G) "D"A "G"B | "D/A"F2 "A7"(E>D) | "D"D3 z |
+[V:S] "Em"G | G2 "D"F "A"E | "D"(F "G/B"G) "D/F#"A "Em7/G"B | "D/A"F2 "A7"(E3/2 D/) | "D"D3 z |
 w: O come ye, O come_ ye to Beth-le-_hem;
 w: O sing, all ye cit-i-zens of heav'n a-_bove:
-w: Je-_sus, to Thee_ be all glo-ry_ giv'n;
-[V:A] D | B,2 D E | D E F G | D2 ^C2 | A,3 z |
-[V:T] G, | G,2 A, A, | A, A, D D | A,2 G,2 | F,3 z |
-[V:B] B,, | E,2 D, ^C, | D, ^C, D, G, | A,2 A,,2 | D,3 z |
+w: Je-_sus, to Thee_ be_ glo-ry_ giv'n;
+[V:A] B, | (B, ^C) D ^C | D D D D | D2 (^C3/2 D/) | D3 z |
+[V:T] G, | G,2 A, A, | A, G, F, E, | A,2 (G,3/2 F,/) | F,3 z |
+[V:B] E, | E,2 D, A,, | D, B,, F,, G,, | A,,2 (A,,3/2 D,/) | D,3 z |
 %
-[V:S] "G"d2 "D7"c "G"B | "C"c2 "G"B2 |
+[V:S] "G/B"d2 "Am"c "G"B | "Am7"c2 "G"B2 |
 w: Come and be-hold Him,
-w: Glo-ry to God, all
+w: Glo-ry to God,_
 w: Word of the Fa-ther,
-[V:A] G2 F G | G2 G2 |
-[V:T] B,2 A, B, | E2 D2 |
-[V:B] G,2 D, G, | C2 G,2 |
+[V:A] D2 (E/F/) G | (G "D7/A"F) G2 |
+[V:T] B,2 C D | C2 D2 |
+[V:B] B,2 A, G, | A,2 G,2 |
 %
-[V:S] "D"A "G"B "Em"G "A/C#"A | "D"(F>E) D
+[V:S] "D/F#"A "G"B "Em"G "Am/C"A | "D"(F3/2 E/) D
 w: Born the King of an-_gels;
 w: Glo-ry in the high-_est;
 w: Now in flesh ap-pear-_ing;
-[V:A] F D E E | (D>^C) D
-[V:T] D B, B, A, | (A,>G,) F,
-[V:B] D, G, E, ^C, | D, A,, D,
+[V:A] D D E E | D2 D
+[V:T] A, G, B, C | (A,3/2 G,/) F,
+[V:B] F, G, E, C, | D,2 D,
 %
-[V:S] "G"G | G "D"F "G"G "D/F#"A | "G"G2 D
+[V:S] "G/B"G | G "D/A"F "G/B"G "D7/C"A | "G/B"G2 D
 w: O come, let us a-dore Him,
-[V:A] D | D D D D | D2 B,
-[V:T] B, | B, A, B, A, | B,2 G,
-[V:B] G, | G, D, G, F, | G,2 G,
+[V:A] D | D4 | D3
+[V:T] B, | B, A, B, C | B,3
+[V:B] B, | B, A, B, C | B,3
 %
-[V:S] B | B "D"A "G"B "C"c | "G"B2 "D"A
+[V:S] "G"B | B "D/F#"A "G"B "D7/A"c | "G"B2 "D/F#"A
 w: O come, let us a-dore Him,
-[V:A] D | G F G G | G2 F
-[V:T] B, | D D D E | D2 D
-[V:B] G, | G, D, G, C | G,2 D,
+[V:A] D | D D D D | D2 D
+[V:T] G, | G, F, G, A, | G,2 F,
+[V:B] G, | G, F, G, A, | G,2 F,
 %
-[V:S] "G"B | "Am"c "G"B "D/F#"A "G"G | "D"F2 "G"G
+[V:S] "G"B | "D7/A"c "G"B "D/F#"A "A7/E"G | "D"F2 "G/B"G
 w: O come, let us a-dore Him,
-[V:A] G | E G D D | D2 D
-[V:T] D | C D A, B, | (A, C) B,
-[V:B] G, | A, G, F, G, | D,2 G,
+[V:A] G | F G D (D/^C/) | D2 D
+[V:T] D | D D A, A, | A,2 G,2
+[V:B] G, | A, G, F, E, | D, "D7/C"C, B,,
 %
-[V:S] "C/E"(c | "G/D"B2) "D7"(A>G) | "G"G3 |]
+[V:S] "C"(c | "G/D"B2) "D"(A3/2 "G"G/) | G3 |]
 w: Christ_ the_ Lord.
-[V:A] G | G2 F2 | D3 |]
-[V:T] C | D2 C2 | B,3 |]
-[V:B] E, | D,2 D,2 | G,3 |]
+[V:A] E | D2- D3/2 B,/ | B,3 |]
+[V:T] | G,2 (F,3/2 G,/) | G,3 |]
+[V:B] C, | D,2 (D,3/2 G,,/) | G,,3 |]

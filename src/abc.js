@@ -79,6 +79,7 @@ function parse(text, id) {
   const S = state.S;
   for (const [k, st] of Object.entries(state)) if (st.bars.join() !== S.bars.join()) throw new Error(`${id}.abc: voice ${k}'s bar lines don't match the soprano's: ${st.bars} against ${S.bars}`);
   song.len = S.t;
+  song.chords.sort((a, b) => a.t - b.t);        // a chord may be written over any voice
   const full = 4 * Q * song.meter[0] / song.meter[1];
   S.bars.forEach((t1, i) => { const t0 = i ? S.bars[i - 1] : 0; song.bars.push({ t0, t1, n: 0 }); });
   song.pickup = song.bars[0].t1 - song.bars[0].t0 < full ? song.bars[0].t1 : 0;

@@ -9,20 +9,20 @@ Open `index.html`. It is one file: no server, no network, nothing to install.
 - **Verses** one at a time (bigger notes) or all together.
 - **Play** it on a piano, with the notes lit as they sound. Tempo is in the song list.
 - **For performing.** Tap the music to hide the buttons, swipe to change songs, dark page for a dark room, and the screen stays on where the browser allows it. Each song remembers its key.
-- **Send a song in a key:** the address holds it, such as `index.html#hark-the-herald-F-lead-2`.
+- **Send a song in a key:** the address holds it, such as `index.html#hark-the-herald-G-lead-2`.
 - **Print** puts it on one sheet of paper.
 - Keyboard: arrows change the song and key, 1 to 9 the verse, 0 all verses, Space plays, F hides the buttons.
 
 ## Songs
 
-| Song | Usual key | Words | Tune |
-|---|---|---|---|
-| Joy to the World | D | Isaac Watts, 1719 | Antioch, adapted by Lowell Mason, 1839 |
-| Silent Night | B♭ | Joseph Mohr, 1816; tr. John F. Young, 1859 | Franz Gruber, 1818 |
-| O Come, All Ye Faithful | G | Latin; tr. Frederick Oakeley, 1841 | John F. Wade, c. 1743 |
-| Hark! The Herald Angels Sing | G | Charles Wesley, 1739, alt. | Mendelssohn, 1840; adapted by W. H. Cummings, 1855 |
+| Song | Usual key | Words | Tune | Four parts |
+|---|---|---|---|---|
+| Joy to the World | D | Isaac Watts, 1719 | Antioch, from Handel | Lowell Mason, 1836 |
+| Silent Night | B♭ | Joseph Mohr, 1816; tr. John F. Young, 1859 | Franz Gruber, 1818 | Concordia Kinderchöre, 1908 |
+| O Come, All Ye Faithful | G | Latin; tr. Frederick Oakeley, 1841 | John F. Wade, c. 1743 | A Hymnal (Episcopal), 1916 |
+| Hark! The Herald Angels Sing | F | Charles Wesley, 1739, alt. | Mendelssohn, 1840 | William H. Cummings, 1857 |
 
-The words and tunes are in the public domain. The alto, tenor and bass were written for this project in the usual hymnal style, not copied from an edition, so they will differ here and there from the hymnal in your pew.
+The words, tunes and four-part settings are in the public domain. The notes come from the [Open Hymnal Project](https://openhymnal.org/), which records where each setting was first printed. Its files for these songs are in `tests/openhymnal/`, and a test compares every note with them. The chord names were worked out from the notes for this project.
 
 ## Adding a song
 
@@ -30,7 +30,7 @@ Songs are plain text in [ABC notation](https://abcnotation.com), so they open in
 
 ```
 node build.mjs                 # puts everything into index.html
-node tests/songs.test.js       # the music: bar lengths, words against notes, chords against notes, part-writing
+node tests/songs.test.js       # the music: bar lengths, words against notes, chords against notes, every note against the hymnal
 node tests/page.test.js        # the page: every song, key and view on four screens (needs playwright)
 ```
 

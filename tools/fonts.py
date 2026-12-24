@@ -50,7 +50,7 @@ def cut(src, dst, family, text, **kw):
             if hasattr(top, k): setattr(top, k, family)
     font.flavor = 'woff2'; font.save(os.path.join(root, 'fonts', dst)); print(dst, os.path.getsize(os.path.join(root, 'fonts', dst)))
 
-TEXT = ''.join(chr(c) for c in range(32, 127)) + '‘’“”–—‑·×−…éàæ©'
+TEXT = ''.join(chr(c) for c in range(32, 127)) + '‘’“”–—‑·×−…éàæöü©'
 cut(roman, 'carol-roman.woff2', 'Carol Roman', TEXT)
 cut(bold, 'carol-bold.woff2', 'Carol Bold', TEXT)
 cut(sans, 'carol-sans.woff2', 'Carol Sans', TEXT)

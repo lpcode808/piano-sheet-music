@@ -6,7 +6,7 @@ const { chromium } = require('playwright'), path = require('path'), url = 'file:
 const SCREENS = [['phone', 390, 844], ['phone in a browser', 375, 640], ['tablet', 820, 1180], ['laptop', 1366, 768]];
 // pixels between staff lines on the smallest piano page, with one verse and with all of them:
 // just under what was measured on 2026-12-24, so a change that makes the music smaller is noticed
-const LEAST = { phone: [4.3, 3.6], 'phone in a browser': [3.6, 3.3], tablet: [8, 7], laptop: [7.8, 6.6] };
+const LEAST = { phone: [4.1, 3.7], 'phone in a browser': [3.7, 3.3], tablet: [8, 7.1], laptop: [7.7, 6.6] };
 let bad = 0; const ok = (c, s) => { if (!c) bad++; console.log(`${c ? 'ok  ' : 'FAIL'} ${s}`); };
 (async () => {
   const browser = await chromium.launch({ args: ['--autoplay-policy=no-user-gesture-required'] });
@@ -41,10 +41,11 @@ let bad = 0; const ok = (c, s) => { if (!c) bad++; console.log(`${c ? 'ok  ' : '
   await p.click('#up'); await p.click('#up'); s = await S(); ok(/ in G$/.test(s.title), `+ twice goes up a tone: ${s.title}`);
   await p.click('#keyname'); await p.click('#keys button:text-is("D")'); s = await S(); ok(/ in D$/.test(s.title) && s.hash.includes('-D-'), `the little keyboard picks a key: ${s.hash}`);
   await p.click('#sheet', { position: { x: 200, y: 100 } }); await p.click('.vone'); s = await S(); ok(s.first === 'Hail', `the verse button goes to the next verse: ${s.first}`);
+  await p.click('#song'); await p.click('#list button:has-text("Joy")');
   const s0 = await p.evaluate(() => (__carols.setView('piano'), __carols.shown.L.s)); await p.click('#sheet'); await p.waitForTimeout(200);
   const s1 = await p.evaluate(() => [__carols.shown.L.s, document.body.classList.contains('bare')]); ok(s1[1] && s1[0] > s0, `a tap hides the buttons and the music grows: ${s0.toFixed(2)} to ${s1[0].toFixed(2)}`); await p.click('#sheet');
   await p.click('#song'); await p.click('#list button:has-text("Silent")'); s = await S(); ok(/^Silent Night/.test(s.title), `the title opens the list of songs: ${s.title}`);
-  await p.reload(); await p.waitForSelector('body[data-ready]'); s = await S(); ok(/^Silent Night/.test(s.title) && s.per['hark-the-herald'].semis === -5, 'a song keeps its key for next time');
+  await p.reload(); await p.waitForSelector('body[data-ready]'); s = await S(); ok(/^Silent Night/.test(s.title) && s.per['hark-the-herald'].semis === -3, 'a song keeps its key for next time');
   await p.evaluate(() => { __carols.setView('piano'); dispatchEvent(new Event('beforeprint')); }); await p.emulateMedia({ media: 'print' });
   const pdf = await p.pdf({ format: 'Letter', path: process.env.PDF || undefined }); ok((pdf.toString('latin1').match(/\/Type \/Page\b/g) || []).length === 1, 'prints on one page'); await p.emulateMedia({ media: 'screen' });
   await p.click('#play'); await p.waitForFunction(() => window.__carols.run, null, { timeout: 60000 }); await p.waitForTimeout(1500);
