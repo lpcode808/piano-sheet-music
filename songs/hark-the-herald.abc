@@ -1,0 +1,89 @@
+X:4
+T:Hark! The Herald Angels Sing
+C:Words: Charles Wesley, 1739, alt.
+C:Tune: Mendelssohn, 1840; adapted by W. H. Cummings, 1855
+M:4/4
+L:1/4
+Q:1/4=104
+K:G
+%%score {(S A) | (T B)}
+V:S clef=treble
+V:A clef=treble
+V:T clef=bass
+V:B clef=bass
+%
+[V:S] "G"D G G>"D"F | "G"G B "G/D"(B "D"A) |
+w: Hark! the her-ald an-gels sing,_
+w: Christ, by high-est heav'n a-dored;_
+w: Hail the heav'n‑ born Prince of Peace!_
+[V:A] B, D D>D | D G G F |
+[V:T] G, B, B,>A, | B, D D D |
+[V:B] G, G, G,>D, | G, G, D, D, |
+%
+[V:S] "G"d d d>"Am/C"c | "G/D"B "D7"A "G"B2 |
+w: “Glo-ry to the new-born King;
+w: Christ, the ev-er-last-ing Lord;
+w: Hail the Sun of Right-eous-ness!
+[V:A] G G G>E | G F D2 |
+[V:T] B, B, B,>A, | D C B,2 |
+[V:B] G, G, G,>C, | D, D, G,2 |
+%
+[V:S] "G"D G G>"D"F | "G"G B "G/D"(B "D"A) |
+w: Peace on earth, and mer-cy mild,_
+w: Late in time be-hold Him come,_
+w: Light and life to all He brings,_
+[V:A] B, D D>D | D G G F |
+[V:T] G, B, B,>A, | B, D D D |
+[V:B] G, G, G,>D, | G, G, D, D, |
+%
+[V:S] "D"d "A/C#"A "D"A>F | "D/A"F "A7"E "D"D2 |
+w: God and sin-ners rec-on-ciled!”
+w: Off-spring of the Vir-gin's womb.
+w: Ris'n with heal-ing in His wings.
+[V:A] F E F>D | D ^C A,2 |
+[V:T] A, A, A,>A, | A, G, F,2 |
+[V:B] D, ^C, D,>D, | A, A,, D,2 |
+%
+[V:S] "G"d d d G | "C/E"c "G"B "G/D"(B "D"A) |
+w: Joy-ful, all ye na-tions, rise,_
+w: Veiled in flesh the God-head see;_
+w: Mild He lays His glo-ry by,_
+[V:A] G G G D | G G G F |
+[V:T] B, B, B, B, | C D D D |
+[V:B] G, G, G, G, | E, G, D, D, |
+%
+[V:S] "G"d d d G | "C/E"c "G"B "G/D"(B "D"A) |
+w: Join the tri-umph of the skies;_
+w: Hail th'in-car-nate De-i-ty,_
+w: Born that man no more may die,_
+[V:A] G G G D | G G G F |
+[V:T] B, B, B, B, | C D D D |
+[V:B] G, G, G, G, | E, G, D, D, |
+%
+[V:S] "C"e e e "G"d | "Am"c "G7"B "C"c2 |
+w: With th'an-gel-ic host pro-claim,
+w: Pleased as man with men to dwell,
+w: Born to raise the sons of earth,
+[V:A] G G G G | E =F E2 |
+[V:T] C C C B, | C D C2 |
+[V:B] C, C, C, G, | A, G, C,2 |
+%
+[V:S] "Am"A "D7"(B/c/) "G"d>G | "Em"G "D7"A "G"B2 |
+w: “Christ is_ born in Beth-le-hem!”
+w: Je-sus,_ our Em-man-u-el.
+w: Born to_ give them sec-ond birth.
+[V:A] E F G>D | E F D2 |
+[V:T] C A, B,>B, | B, C B,2 |
+[V:B] A, D, G,>G, | E, D, G,2 |
+%
+[V:S] "C"e>e e "G"d | "Am"c "G7"B "C"c2 |
+w: Hark! the her-ald an-gels sing,
+[V:A] G>G G G | E =F E2 |
+[V:T] C>C C B, | C D C2 |
+[V:B] C,>C, C, G, | A, G, C,2 |
+%
+[V:S] "Am"A "D7"(B/c/) "G"d>G | "G/D"G "D7"A "G"G2 |]
+w: “Glo-ry_ to the new-born King!”
+[V:A] E F G>D | D F D2 |]
+[V:T] C A, B,>B, | B, C B,2 |]
+[V:B] A, D, G,>G, | D, D, G,2 |]

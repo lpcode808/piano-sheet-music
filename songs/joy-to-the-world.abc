@@ -1,0 +1,58 @@
+X:1
+T:Joy to the World
+C:Words: Isaac Watts, 1719
+C:Tune: Antioch, adapted by Lowell Mason, 1839
+M:2/4
+L:1/8
+Q:1/4=88
+K:D
+%%score {(S A) | (T B)}
+V:S clef=treble
+V:A clef=treble
+V:T clef=bass
+V:B clef=bass
+%
+[V:S] "D"d2 c>B | A3 "Em/G"G | "D/A"F2 "A7"E2 | "D"D3
+w: Joy to the world! the Lord is come;
+w: Joy to the earth! the Sav-ior reigns;
+w: No more let sins and sor-rows grow,
+w: He rules the world with truth and grace,
+[V:A] F2 A>G | F3 E | D2 C2 | A,3
+[V:T] A,2 A,>D | D3 B, | A,2 G,2 | F,3
+[V:B] D,2 D,>D, | D,3 G, | A,2 A,,2 | D,3
+%
+[V:S] A | "G"B3 B | "A7"c3 c | "D"d3
+w: Let earth re-ceive her King;
+w: Let men their songs em-ploy;
+w: Nor thorns in-fest the ground;
+w: And makes the na-tions prove
+[V:A] F | G3 G | G3 G | F3
+[V:T] D | B,3 B, | E3 E | D3
+[V:B] D, | G,3 G, | A,3 A, | D,3
+%
+[V:S] d | (dc) (BA) | (A>GF) d | (dc) (BA) | (A>GF)
+w: Let ev-_'ry_ heart__ pre-pare_ Him_ room,__
+w: While fields_ and_ floods,__ rocks, hills,_ and_ plains__
+w: He comes_ to_ make__ His bless-_ings_ flow__
+w: The glo-_ries_ of__ His right-_eous-_ness,__
+[V:A] F | (FA) (GF) | (F>ED) F | (FA) (GF) | (F>ED)
+[V:T] A, | D2 D2 | (D>B,A,) A, | D2 D2 | (D>B,A,)
+[V:B] D, | D,2 D,2 | D,3 D, | D,2 D,2 | D,3
+%
+[V:S] F | FFF(F/G/) | A3 (G/F/) | "A"EEE(E/F/) | "A7"G3
+w: And heav'n and na-ture_ sing, And_ heav'n and na-ture_ sing,
+w: Re-peat the sound-ing_ joy, Re-_peat the sound-ing_ joy,
+w: Far as the curse is_ found, Far_ as the curse is_ found,
+w: And won-ders of His_ love, And_ won-ders of His_ love,
+[V:A] D | DDD(D/E/) | F3 (E/D/) | CCC(C/D/) | C3
+[V:T] A, | z3 A, | A,A,A,A, | A,3 A, | A,A,A,
+[V:B] D, | z3 D, | D,D,D,D, | A,,3 A,, | A,,A,,A,,
+%
+[V:S] (F/E/) | "D"(Dd2) "G"B | "D"(A>GF) "Em/G"G | "D/A"F2 "A7"E2 | "D"D4 |]
+w: And_ heav'n,_ and heav'n__ and na-ture sing.
+w: Re-_peat,_ re-peat__ the sound-ing joy.
+w: Far_ as,_ far as__ the curse is found.
+w: And_ won-_ders, won-__ders of His love.
+[V:A] (D/C/) | (DF2) G | (F>ED) E | D2 C2 | A,4 |]
+[V:T] A, | (F,A,2) B, | (D>B,A,) B, | A,2 G,2 | F,4 |]
+[V:B] A,, | D,D,2 G, | D,3 G, | A,2 A,,2 | D,4 |]

@@ -1,0 +1,61 @@
+X:2
+T:Silent Night
+C:Words: Joseph Mohr, 1816; tr. John F. Young, 1859
+C:Tune: Stille Nacht, Franz Gruber, 1818
+M:6/8
+L:1/8
+Q:3/8=46
+K:Bb
+%%score {(S A) | (T B)}
+V:S clef=treble
+V:A clef=treble
+V:T clef=bass
+V:B clef=bass
+%
+[V:S] "Bb"(F>G)F D3 | (F>G)F D3 |
+w: Si-_lent night, ho-_ly night,
+w: Si-_lent night, ho-_ly night,
+w: Si-_lent night, ho-_ly night,
+[V:A] (D>E)D B,3 | (D>E)D B,3 |
+[V:T] B,3 F,3 | B,3 F,3 |
+[V:B] B,,3 B,,3 | B,,3 B,,3 |
+%
+[V:S] "F7"c2 c A3 | "Bb"B2 B F3 |
+w: All is calm, all is bright
+w: Shep-herds quake at the sight;
+w: Son of God, love's pure light
+[V:A] E2 E E3 | D2 D D3 |
+[V:T] A,2 A, C3 | B,2 B, B,3 |
+[V:B] F,2 F, F,3 | B,,2 B,, B,,3 |
+%
+[V:S] "Eb"G2 G (B>A)G | "Bb"F>GF D3 |
+w: Round yon vir-_gin moth-er and Child.
+w: Glo-ries stream_ from heav-en a-far,
+w: Ra-diant beams_ from Thy ho-ly face
+[V:A] E2 E G>FE | D>ED B,3 |
+[V:T] B,3 B,3 | B,3 F,3 |
+[V:B] E,3 E,3 | B,,3 B,,3 |
+%
+[V:S] "Eb"G2 G B>AG | "Bb"F>GF D3 |
+w: Ho-ly In-fant, so ten-der and mild,
+w: Heav'n-ly hosts_ sing Al-le-lu-ia;
+w: With the dawn_ of re-deem-ing grace,
+[V:A] E2 E G>FE | D>ED B,3 |
+[V:T] B,3 B,3 | B,3 F,3 |
+[V:B] E,3 E,3 | B,,3 B,,3 |
+%
+[V:S] "F7"c2 c e>cA | "Bb"(B3 d3) |
+w: Sleep in heav-en-ly peace,_
+w: Christ the Sav-ior is born,_
+w: Je-sus, Lord, at Thy birth,_
+[V:A] E2 E F>EE | (D3 F3) |
+[V:T] A,2 A, A,>A,C | B,3 B,3 |
+[V:B] F,2 F, F,3 | B,,3 B,,3 |
+%
+[V:S] "Bb/F"(BF)D "F7"F>EC | "Bb"B,6 |]
+w: Sleep_ in heav-en-ly peace.
+w: Christ_ the Sav-ior is born!
+w: Je-_sus, Lord, at Thy birth.
+[V:A] (DD)B, C>CA, | B,6 |]
+[V:T] B,3 A,>A,F, | D,6 |]
+[V:B] F,3 F,3 | B,,6 |]

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Carols: one page, any key</title>
+<meta name="claude:search" content="Sheet music for Christmas carols that always fits one upright screen, with no scrolling. The person picks a carol, changes its key on a small piano keyboard, and reads it as four-part piano, tune with chords, or words with chords. It can play the carol and light the notes. A digital hymnal, songbook or music stand with transposing.">
+<meta name="description" content="Christmas carols as sheet music that fits one screen, in any key.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Carols">
+<meta name="theme-color" content="#fdfdfb">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>{{css}}</style>
+</head>
+<body>
+<header class="top">
+  <button class="song" id="song" aria-haspopup="dialog"><b><span></span>⁠<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5 6 9l5-5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></b></button>
+  <span class="credit" id="credit"></span>
+  <div class="seg" id="view" role="group" aria-label="What to show">
+    <button data-view="piano">Piano</button><button data-view="lead">Tune</button><button data-view="words">Words</button>
+  </div>
+</header>
+<main id="sheet"></main>
+<footer class="bar">
+  <button class="play" id="play" aria-label="Play">
+    <svg class="i go" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.8v14.4L17 10z"/></svg>
+    <svg class="i stop" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4z"/></svg>
+  </button>
+  <div class="key" role="group" aria-label="Key">
+    <button class="step" id="down" aria-label="Down a semitone">−</button>
+    <button class="keyname" id="keyname" aria-expanded="false" aria-controls="pick"></button>
+    <div class="pick" id="pick"><p class="range" id="range"></p><div class="keys" id="keys"></div></div>
+    <button class="step" id="up" aria-label="Up a semitone">+</button>
+  </div>
+  <div class="verse" id="verse" role="group" aria-label="Verse"></div>
+</footer>
+<dialog id="book" aria-label="Songs and settings">
+  <div class="list" id="list"></div>
+  <div class="opts">
+    <label>Tempo <input type="range" id="tempo" min="60" max="140" step="5" aria-label="Tempo, percent"></label>
+    <label>Chord names <input type="checkbox" id="chords"></label>
+    <label>Dark page, for a dark room <input type="checkbox" id="night"></label>
+    <p>Tap the music to hide the buttons and give it the whole screen. Swipe it to change songs.</p>
+    <div class="row"><button id="printit">Print</button><button class="done" id="done">Done</button></div>
+  </div>
+</dialog>
+<section id="print" aria-hidden="true"></section>
+<script>{{songs}}</script>
+<script>{{abc}}</script>
+<script>{{glyphs}}</script>
+<script>{{engrave}}</script>
+<script>{{instruments}}</script>
+<script>{{app}}</script>
+</body>
+</html>

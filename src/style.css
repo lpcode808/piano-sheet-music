@@ -1,0 +1,130 @@
+/* The page is the music: ink on paper, edge to edge. The two bars are the same paper with a rule between.
+   Type: Edwin (a Century Schoolbook, the face of most hymnals) for the titles and words, and Libre Franklin for chord
+   names and buttons. Morris Fuller Benton drew both originals, so they sit together. One colour, used only for what is
+   chosen or sounding: pine by day, candlelight at night. */
+:root{
+  --paper:#fdfdfb; --ink:#16181a; --quiet:#5d646a; --rule:#d9dcda; --press:#eef0ed; --on:#0b5f49; --on-ink:#fff; --now:rgba(11,95,73,.13); --staff:#50565b;
+  --black-key:#23272a; --black-ink:#fff;
+  --serif:"Carol Roman","Century Schoolbook",Georgia,serif; --sans:"Carol Sans","Carol Signs","Franklin Gothic Medium",system-ui,sans-serif;
+  color-scheme:light;
+}
+:root.night{
+  --paper:#13100c; --ink:#f4e6cc; --quiet:#ab9c84; --rule:#37302680; --press:#241e17; --on:#ffb648; --on-ink:#1c1409; --now:rgba(255,182,72,.2); --staff:#94866f;
+  --black-key:#050403; --black-ink:#d8c8ab;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;height:100%}
+body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;overflow:hidden;background:var(--paper);color:var(--ink);font:500 15px/1.3 var(--sans);
+  padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2px solid var(--on);outline-offset:-2px;border-radius:8px}
+svg.i{width:20px;height:20px;fill:currentColor;display:block}
+
+.top,.bar{flex:none;display:flex;align-items:center;gap:8px;padding:4px 10px;min-height:52px}
+.top{border-bottom:1px solid var(--rule);justify-content:space-between}
+.bar{border-top:1px solid var(--rule);justify-content:space-between;position:relative}
+.bare .top,.bare .bar{display:none}
+
+.song{min-height:44px;padding:0 6px;text-align:left;min-width:0}
+.song b{display:block;font:400 17.5px/1.15 "Carol Bold",var(--serif);text-wrap:balance}
+.song svg{display:inline-block;width:11px;height:11px;margin-left:6px;color:var(--quiet)}
+.credit{display:none;color:var(--quiet);font-size:13px;margin-right:auto;padding-left:6px}
+
+.seg{display:flex;flex:none;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.seg button{min-height:38px;min-width:44px;padding:0 8px;font-size:13.5px}
+.seg button+button{border-left:1px solid var(--rule)}
+[aria-pressed=true],[aria-checked=true]{background:var(--on);color:var(--on-ink)}
+
+.play{width:48px;height:44px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--rule);flex:none;position:relative;overflow:hidden}
+.play::before{content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--on);transform-origin:left;transform:scaleX(var(--ready,0))}
+.play .stop,.playing .play .go{display:none}.playing .play .stop{display:block}
+
+.key{display:flex;align-items:center;gap:2px}
+.step{width:44px;height:44px;border-radius:10px;font-size:23px;font-weight:400;line-height:1}
+.step:active,.song:active,.vnext:active{background:var(--press)}
+.keyname{min-width:74px;height:44px;border-radius:10px;border:1px solid var(--rule);font-weight:650;font-size:18px;white-space:nowrap}
+.keyname small{font-weight:500;font-size:13px;color:var(--quiet);margin-right:4px}
+.keyname[aria-expanded=true]{border-color:var(--on)}
+.pick{position:absolute;left:0;right:0;bottom:100%;background:var(--paper);border-top:1px solid var(--rule);padding:12px 14px 12px;display:none;z-index:2;box-shadow:0 -10px 24px -14px rgba(0,0,0,.35)}
+.pick.open{display:block}
+.range{margin:0 0 10px;color:var(--quiet);font-size:14px;display:flex;justify-content:space-between}
+.range .dot::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--ink);opacity:.75;margin-right:6px;vertical-align:.12em}
+.range b{color:var(--ink);font-weight:650}
+.keys{position:relative;display:flex;height:112px;border:1px solid var(--quiet);border-radius:4px 4px 8px 8px;overflow:hidden}
+.keys button{font-weight:600;font-size:15px;position:relative}
+.keys .w{flex:1;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px}
+.keys .w+.w{border-left:1px solid var(--quiet)}
+.keys .k{position:absolute;top:0;width:10.2%;height:60%;background:var(--black-key);color:var(--black-ink);transform:translateX(-50%);border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:13px;z-index:1}
+.keys [aria-pressed=true]{background:var(--on);color:var(--on-ink)}
+.keys .home::after{content:"";position:absolute;top:7px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+.keys .w.home::after{top:auto;bottom:31px}
+
+.verse{display:flex}
+.vnext{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--rule);white-space:nowrap;min-width:82px}
+.vall{display:none}
+
+#sheet{flex:1;min-height:0;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none;padding:8px 9px 6px;cursor:pointer}
+#sheet.scrolls{overflow:auto}
+.score{display:block;fill:var(--ink);margin:0 auto}
+.score .staff{fill:var(--staff)}
+.score text{font-family:var(--serif);text-rendering:geometricPrecision}
+.score .chord{font-family:var(--sans);font-weight:680}
+.score .barno{font-family:var(--sans);font-weight:500;fill:var(--quiet)}
+.score .vno{fill:var(--quiet)}
+.score .now{fill:var(--now)}
+.score .n.on{fill:var(--on)}
+
+.words{height:100%;display:flex;flex-direction:column;justify-content:center;font-family:var(--serif);line-height:1.22}
+.words .v{display:grid;grid-template-columns:auto auto;justify-content:start;margin:0 auto;column-gap:.6em}
+.words .v+.v{margin-top:.85em}
+.words .no{color:var(--quiet)}
+.words p{margin:0 0 var(--air,0);white-space:nowrap}
+.words .y{display:inline-block;vertical-align:bottom;position:relative}
+.words .y u{position:absolute;bottom:0;transform:translateX(-50%);text-decoration:none}
+.words .y span{display:inline-block}
+.words .y i{display:block;font:680 .74em/1.15 var(--sans);padding-right:.45em;min-height:1.15em}
+.words .y.on span{color:var(--on)}
+
+dialog{border:0;padding:0;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-height:92dvh;overflow:auto;background:var(--paper);color:var(--ink);border-radius:16px 16px 0 0;padding-bottom:env(safe-area-inset-bottom,0)}
+dialog::backdrop{background:rgba(10,10,8,.45)}
+.list{margin:0;padding:6px 0;list-style:none}
+.list button{display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:center;width:100%;text-align:left;padding:12px 20px;min-height:64px}
+.list button+button{border-top:1px solid var(--rule)}
+.list b{font:400 20px/1.2 "Carol Bold",var(--serif)}
+.list span{grid-column:1;color:var(--quiet);font-size:13px}
+.list em{grid-column:2;grid-row:1/3;font-style:normal;font-weight:650;font-size:17px}
+.list [aria-current=true]{box-shadow:inset 4px 0 var(--on)}
+.opts{border-top:1px solid var(--rule);padding:14px 20px 18px;display:grid;gap:14px}
+.opts label{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:32px}
+.opts input[type=range]{width:55%;accent-color:var(--on);height:28px}
+.opts input[type=checkbox]{width:22px;height:22px;accent-color:var(--on)}
+.opts .row{display:flex;gap:10px}
+.opts .row button{flex:1;min-height:46px;border:1px solid var(--rule);border-radius:10px}
+.opts .row .done{background:var(--on);color:var(--on-ink);border-color:var(--on)}
+.opts p{margin:0;color:var(--quiet);font-size:13.5px;line-height:1.45}
+
+@media (min-width:480px){ .vone{display:none}.vall{display:flex}.vall button{min-width:42px}.song b{font-size:22px}.seg button{padding:0 14px;font-size:14.5px} }
+@media (min-width:760px){
+  .song{flex:none}.credit{display:block}
+  .top,.bar{padding:6px 18px}
+  .keyname,.pick .range{display:none}
+  .pick{display:block;position:static;border:0;box-shadow:none;padding:0;width:min(44vw,420px)}
+  .keys{height:54px}.keys .w{padding-bottom:4px}.keys .k{padding-bottom:3px;font-size:11.5px;height:58%}.keys button{font-size:14px}
+  .keys .home::after{top:5px}.keys .w.home::after{bottom:22px}
+  #sheet{padding:14px 22px 10px}
+  dialog{margin:auto;border-radius:16px}
+}
+@media (max-height:430px){ .top,.bar{min-height:46px;padding-block:1px} }
+
+#print{display:none}
+@page{margin:.5in}
+@media print{
+  :root,:root.night{--paper:#fff;--ink:#000;--quiet:#333;--staff:#222;--now:transparent;--on:#000}
+  body{display:block;height:auto;overflow:visible}
+  .top,.bar,#sheet,dialog{display:none!important}
+  #print{display:block}
+  #print h1{font:400 25px/1.1 "Carol Bold",var(--serif);text-align:center;margin:0 0 5px}
+  #print .by{display:flex;justify-content:space-between;font:400 11.5px/1.3 var(--serif);margin-bottom:12px;min-height:15px}
+}
