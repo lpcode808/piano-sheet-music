@@ -114,6 +114,7 @@ function prepare(song, o) {
 // ---- how far apart the columns are ----
 // Walks the columns from bar i to bar j, giving each the room its length likes times f, and never less than its signs,
 // words and chord names need. Returns the columns' places, the bar lines' places and the total width.
+const NO_GAP = .45;                       // between a verse's number and its first word
 const CHORD_GAP = .3;                    // between two chord names, for each staff space of their size
 function space(P, i, j, f, T) {
   const { song, cols } = P, x = [], bars = [], t0 = song.bars[i].t0, t1 = song.bars[j - 1].t1;
@@ -123,6 +124,7 @@ function space(P, i, j, f, T) {
     if (c.t === song.bars[b].t0) pos += (k === a ? .55 : .75) + (c.l ? c.l * .8 : 0);
     let at = Math.max(pos, k > a ? 0 : c.l + .3);
     if (k > a) at = Math.max(at, x[k - a - 1] + cols[k - 1].r + c.l + .25);
+    else if (T.no) for (const L of T.lanes) { const y = L.get(c.t); if (y && !song.phrases[y.phrase].refrain) at = Math.max(at, .35 + T.no + NO_GAP - prefix(P, i === 0) - y.off); }   // the verse numbers
     T.lanes.forEach((L, n) => { const y = L.get(c.t); if (y) { at = Math.max(at, ends[n] - y.off); } });
     const ch = T.chords.get(c.t); if (ch) at = Math.max(at, chordEnd);
     x.push(at);
@@ -136,21 +138,26 @@ function space(P, i, j, f, T) {
   const over = Math.max(0, chordEnd - T.chd * CHORD_GAP - pos, ...ends.map(e => e - pos - .5));
   return { x, bars, w: pos, over, a };
 }
+const NO_SIZE = .92;
 function textSizes(P, o, lyr, chd) {
   const lanes = P.lanes.map(L => new Map(L.words.map(y => {
     const w = o.measure(y.text, 'lyric') * lyr, held = y.notes.length > 1;
     return [y.t, { ...y, w, off: held ? -.1 : HEAD / 2 - w / 2, gap: y.hyphen ? .75 * lyr * .55 : lyr * .3 }];
   })));
-  return { lanes, chords: new Map(P.chords.map(c => [c.t, { ...c, w: o.measure(c.text, 'chord') * chd }])), lyr, chd };
+  const no = P.lanes.length > 1 ? Math.max(...P.lanes.map(L => o.measure(`${L.vi + 1}.`, 'lyric'))) * lyr * NO_SIZE : 0;
+  return { lanes, no, chords: new Map(P.chords.map(c => [c.t, { ...c, w: o.measure(c.text, 'chord') * chd }])), lyr, chd };
 }
 const prefix = (P, first) => .3 + 2.75 + .5 + Math.abs(ABC.FIFTHS[P.sh.key]) * .95 + (first ? 2.6 : 0) + .55;
 
 // ---- how tall a system is ----
+const SLUR_UNDER = .7;                    // from the middle of a note to the end of a slur below it
 function heights(P, i, j, T, o) {
   const { song } = P, t0 = song.bars[i].t0, t1 = song.bars[j - 1].t1, inside = P.list.filter(n => n.t >= t0 && n.t < t1);
   const ext = staff => inside.filter(n => n.staff === staff).reduce((e, n) => [Math.min(e[0], n.top), Math.max(e[1], n.bot)], [0, 4]);
   const tr = ext('treble'), H = {};
   if (P.slurs.some(s => s.notes[0].t >= t0 && s.notes[0].t < t1)) tr[0] = Math.min(tr[0], ...P.slurs.filter(s => s.notes[0].t >= t0 && s.notes[0].t < t1).map(s => Math.min(...s.notes.map(n => n.up ? n.top : n.y - .5)) - 1));
+  // in the tune view a slur hangs under notes whose stems go up, and the words go under it
+  if (!P.piano) for (const { notes } of P.slurs) if (notes[0].t >= t0 && notes[0].t < t1 && notes.every(n => n.up)) tr[1] = Math.max(tr[1], Math.max(...notes.map(n => n.y)) + SLUR_UNDER + 1);
   H.chord = P.chords.length ? Math.min(tr[0], -.6) - .55 : null;         // the chord names' line
   H.top = H.chord === null ? Math.min(tr[0], -1.5) - .1 : H.chord - T.chd * .74;
   let y = Math.max(tr[1], 4.4) + .35;
@@ -188,8 +195,10 @@ function breaks(N, n, w, good) {
   return run((i, j) => w(i, j) > limit ? Infinity : (good.has(j) || j === N ? 0 : 10) + (w(i, j) / limit) ** 2, (a, b) => a + b).cut;
 }
 
+const KEEP = 1.08;                        // how much larger the notes must get before the bars move to other lines
 // o: view ('piano' or 'lead'), semis, verses [numbers from 0], chords, width and height in pixels, measure,
-//    minSpace and maxSpace (pixels a staff space may be), minLyric (pixels the words may be)
+//    minSpace and maxSpace (pixels a staff space may be), minLyric (pixels the words may be), keep (the number of
+//    systems on the screen now, when only its size has changed)
 function layout(song, o) {
   const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = o.view === 'lead' ? 2.15 : 1.75;
   // the bar lines nearest the ends of phrases: a phrase that starts late in a bar leaves its first note or two behind
@@ -200,7 +209,7 @@ function layout(song, o) {
   const solve = lyr => {
     const T = textSizes(P, o, lyr, chd), tight = space(P, 0, N, .8, T), barX = [0, ...tight.bars];
     const cost = (i, j) => prefix(P, i === 0) + barX[j] - barX[i];
-    let best = null;
+    let best = null, kept = null;
     for (let n = 1; n <= N; n++) {
       const cut = breaks(N, n, cost, phraseEnds), from = [0, ...cut.slice(0, -1)], sys = from.map((i, k) => ({ i, j: cut[k] }));
       const H = sys.map(({ i, j }) => heights(P, i, j, T, o)), tall = H.reduce((s, h) => s + h.bot - h.top, 0) + (n - 1) * least;
@@ -209,9 +218,11 @@ function layout(song, o) {
       const broken = sys.filter(({ j }) => !phraseEnds.has(j) && j < N).length;
       const score = s * (1 - .03 * broken);
       if (o.debug) o.debug({ n, wide, tall, s, score, sys: sys.map(x => x.j).join() });
-      if (!best || score > best.score) best = { s, score, sys, H, tall, T, n };
+      const it = { s, score, sys, H, tall, T, n };
+      if (!best || score > best.score) best = it;
+      if (n === o.keep) kept = it;
     }
-    return best;
+    return kept && best.s < kept.s * KEEP ? kept : best;
   };
   let lyr = o.view === 'lead' ? 2.15 : 2, best = solve(lyr);
   // small screens: the words may grow against the notes until they can be read
@@ -286,7 +297,7 @@ function draw(L, o = {}) {
     for (const n of P.list) {
       if (n.t < t0 || n.t >= t1) continue;
       const x = X(n) + n.dx, off = offY(n, S), y = n.y + off, h = [];
-      if (n.rest) { g.push(use(`rest${n.n}`, x, off + (n.n === 1 ? 1 : 2))); continue; }
+      if (n.rest) { g.push(use(`rest${n.n}`, x, off + (n.n === 1 ? 1 : 2))); if (n.dotX) g.push(use('dot', X(n) + n.dotX, off + 1.5)); continue; }
       for (let l = -1; l >= n.y; l--) h.push(rect(x - .38, off + l - .08, HEAD + .76, .16));
       for (let l = 5; l <= n.y; l++) h.push(rect(x - .38, off + l - .08, HEAD + .76, .16));
       if (n.n > 1) { const tip = off + (n.beam ? n.beamTip : n.tip), a = y + (n.up ? -.17 : .17); h.push(rect(n.up ? x + HEAD - STEM : x, Math.min(a, tip), STEM, Math.abs(tip - a))); }
@@ -300,12 +311,14 @@ function draw(L, o = {}) {
     for (const sl of P.slurs) {
       const ns = sl.notes; if (ns[0].t < t0 || ns[0].t >= t1) continue;
       const over = P.piano || !ns.every(n => n.up), here = ns.filter(n => n.t < t1), e = n => {
-        const tip = n.beam ? n.beamTip : n.tip; return over ? (n.up ? tip - .45 : n.y - .85) : n.y + .85; };
+        const tip = n.beam ? n.beamTip : n.tip; return over ? (n.up ? tip - .45 : n.y - .85) : n.y + SLUR_UNDER; };
       const xa = X(ns[0]) + (over && ns[0].up ? HEAD : HEAD / 2), lastN = here.at(-1), xb = here.length < ns.length ? end : X(lastN) + (over && lastN.up ? HEAD : HEAD / 2);
       const d = over ? -1 : 1, ya = e(ns[0]), yb = e(lastN), mid = here.slice(1, -1).map(e), peak = mid.length ? Math.max(...mid.map(v => d * v)) - Math.max(d * ya, d * yb) : 0;
-      g.push(curve(xa, xb, ya, yb, d * (clamp((xb - xa) * .12, .55, 1.1) + Math.max(0, peak))));
+      g.push(curve(xa, xb, ya, yb, d * (clamp((xb - xa) * .12, .55, over ? 1.1 : .8) + Math.max(0, peak))));
     }
     for (const [t, c] of T.chords) if (t >= t0 && t < t1) g.push(text('chord', X(c), S.H.chord, T.chd, c.text));
+    // the verse numbers stand in a column, just left of the word that starts furthest left
+    const firsts = T.lanes.map(l => [...l.values()].find(y => y.t >= t0 && y.t < t1)), noX = Math.min(S.pre - .3, ...firsts.filter(Boolean).map(w => X(w) + w.off - NO_GAP));
     T.lanes.forEach((lane, k) => {
       const ws = [...lane.values()].filter(y => y.t >= t0 && y.t < t1), yb = S.H.words[k], many = T.lanes.length > 1;
       ws.forEach((w, q) => {
@@ -313,7 +326,7 @@ function draw(L, o = {}) {
         g.push(text('ly', x, yb, T.lyr, w.text));
         if (w.hyphen) { const hw = T.lyr * .26, room = stop - xe, n = Math.max(1, Math.floor(room / 7)); if (!nx) g.push(rect(xe + .2, yb - T.lyr * .25, hw, .16)); else if (room > hw * 1.25) for (let h = 0; h < n; h++) g.push(rect(xe + room * (h + .5) / n - hw / 2, yb - T.lyr * .25, hw, .16)); }
         else if (w.notes.length > 1) { const ln = w.notes.at(-1), to = Math.min(ln.t < t1 ? X(ln) + HEAD : end, stop - .3); if (to - xe > 1.5) g.push(rect(xe + .25, yb - .02, to - xe - .25, .12)); }
-        if (q === 0 && many && !song.phrases[w.phrase].refrain) g.push(text('vno', Math.min(x - .5, S.pre - .3), yb, T.lyr * .92, `${P.lanes[k].vi + 1}.`, ' text-anchor="end"'));
+        if (q === 0 && many && !song.phrases[w.phrase].refrain) g.push(text('vno', noX, yb, T.lyr * NO_SIZE, `${P.lanes[k].vi + 1}.`, ' text-anchor="end"'));
       });
     });
     out.push(`<g class="sys" transform="translate(0 ${r2(S.y)})">${g.join('')}</g>`);

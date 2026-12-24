@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- Fonts, cut down and renamed: Bravura (Steinberg), Edwin (MuseScore) and Libre Franklin, all under the SIL Open Font License 1.1, https://openfontlicense.org -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Carols: one page, any key</title>
 <meta name="claude:search" content="Sheet music for Christmas carols that always fits one upright screen, with no scrolling. The person picks a carol, changes its key on a small piano keyboard, and reads it as four-part piano, tune with chords, or words with chords. It can play the carol and light the notes. A digital hymnal, songbook or music stand with transposing.">
@@ -17,7 +18,7 @@
 <body>
 <header class="top">
   <button class="song" id="song" aria-haspopup="dialog"><b><span></span>⁠<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5 6 9l5-5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></b></button>
-  <span class="credit" id="credit"></span>
+  <div class="about" id="about"></div>
   <div class="seg" id="view" role="group" aria-label="What to show">
     <button data-view="piano">Piano</button><button data-view="lead">Tune</button><button data-view="words">Words</button>
   </div>
@@ -31,7 +32,7 @@
   <div class="key" role="group" aria-label="Key">
     <button class="step" id="down" aria-label="Down a semitone">−</button>
     <button class="keyname" id="keyname" aria-expanded="false" aria-controls="pick"></button>
-    <div class="pick" id="pick"><p class="range" id="range"></p><div class="keys" id="keys"></div></div>
+    <div class="pick" id="pick"><div class="head"><p id="range"></p><button id="picked">Done</button></div><div class="keys" id="keys"></div></div>
     <button class="step" id="up" aria-label="Up a semitone">+</button>
   </div>
   <div class="verse" id="verse" role="group" aria-label="Verse"></div>
@@ -39,10 +40,10 @@
 <dialog id="book" aria-label="Songs and settings">
   <div class="list" id="list"></div>
   <div class="opts">
-    <label>Tempo <input type="range" id="tempo" min="60" max="140" step="5" aria-label="Tempo, percent"></label>
+    <label>Tempo of this song <span><input type="range" id="tempo" min="60" max="140" step="5" aria-label="Tempo of this song, percent"><output id="percent" for="tempo"></output></span></label>
     <label>Chord names <input type="checkbox" id="chords"></label>
     <label>Dark page, for a dark room <input type="checkbox" id="night"></label>
-    <p>Tap the music to hide the buttons and give it the whole screen. Swipe it to change songs.</p>
+    <p>Tap the music to hide the buttons and give it the whole screen. Swipe it to change songs, and spread two fingers to make it bigger.</p>
     <div class="row"><button id="printit">Print</button><button class="done" id="done">Done</button></div>
   </div>
 </dialog>

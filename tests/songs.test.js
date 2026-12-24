@@ -1,6 +1,6 @@
 // Checks every song in songs/ as music: node tests/songs.test.js
 // The reader itself stops on a bar of the wrong length, voices that disagree, or words that don't fit the notes.
-// This adds: every note of the four parts against the hymnal it came from (tests/openhymnal/), every chord symbol
+// This adds: every note and rest of the four parts against the hymnal it came from (tests/openhymnal/), every chord symbol
 // against the notes under it, each voice's range, and that two hands can reach it. A song with no file in
 // tests/openhymnal/ is taken as newly arranged, and is also checked for parallel fifths and octaves.
 const fs = require('fs'), path = require('path');
@@ -16,6 +16,8 @@ function source(id) {
   const text = fs.readFileSync(file, 'utf8').split('\n').filter(l => /^\[V:|^[LK]:/.test(l) || /^M:/.test(l)).map(l => l.replace(/^([LMK]): */, '$1:').replace(/^\[V: ?(\w+)\]/, (_, v) => `[V:${V[v]}]`).replace(/\[Q:[^\]]*\]|![^!]*!|\.|(?<=\()'/g, '').replace(/x/g, 'z')).join('\n');
   return ABC.parse(text, 'openhymnal/' + id);
 }
+// where a voice is silent, however the rests are divided
+const silent = (song, v) => song.voices[v].filter(n => n.rest).reduce((l, n) => { const p = l.at(-1); if (p && p[1] === n.t) p[1] += n.dur; else l.push([n.t, n.t + n.dur]); return l; }, []).join(' ');
 const sung = (song, v) => song.voices[v].filter(n => !n.rest).map(n => `${n.t}:${n.midi}:${n.dur}`);
 for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.abc'))) {
   const id = f.slice(0, -4), song = ABC.parse(fs.readFileSync(path.join(dir, f), 'utf8'), id), out = [], src = source(id);
@@ -25,6 +27,7 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.abc'))) {
   let notes = 0;
   if (src) for (const v of names) {
     const a = sung(song, v), b = sung(src, v); notes += b.length;
+    if (silent(song, v) !== silent(src, v)) out.push(`  ${v} rests at ${silent(song, v)}, in the hymnal at ${silent(src, v)}`);
     if (src.key !== song.key) out.push(`  written in ${song.key}, the hymnal in ${src.key}`);
     for (const n of a) if (!b.includes(n)) say(+n.split(':')[0], `${v} has a note the hymnal doesn't (${n})`);
     for (const n of b) if (!a.includes(n)) say(+n.split(':')[0], `${v} is missing one of the hymnal's (${n})`);
