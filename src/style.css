@@ -28,14 +28,14 @@ svg.i{width:20px;height:20px;fill:currentColor;display:block}
 .bare .top,.bare .bar{display:none}
 
 .song{min-height:44px;padding:0 6px;text-align:left;min-width:0}
-.song b{display:block;font:400 17.5px/1.15 "Carol Bold",var(--serif);text-wrap:balance}
+.song b{display:block;font:400 16px/1.15 "Carol Bold",var(--serif);text-wrap:balance}
 .song svg{display:inline-block;width:11px;height:11px;margin-left:6px;color:var(--quiet)}
-.about{display:none;color:var(--quiet);font-size:13px;line-height:1.4;margin-right:auto;padding-left:6px}
-.about span{display:block}
+.about{display:none;color:var(--quiet);font-size:13px;line-height:1.4;margin-right:auto;padding-left:6px;min-width:0}
+.about span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .about b,.head b{color:var(--ink);font-weight:650}
 
 .seg{display:flex;flex:none;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.seg button{min-height:38px;min-width:44px;padding:0 8px;font-size:13.5px}
+.seg button{min-height:38px;min-width:42px;padding:0 7px;font-size:13px}
 .seg button+button{border-left:1px solid var(--rule)}
 [aria-pressed=true],[aria-checked=true]{background:var(--on);color:var(--on-ink)}
 
@@ -112,7 +112,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
 
 @media (min-width:480px){ .vone{display:none}.vall{display:flex}.vall button{min-width:42px}.song b{font-size:22px}.seg button{padding:0 14px;font-size:14.5px} }
 @media (min-width:760px){
-  .song{flex:none}.about{display:block}
+  .song{flex:none}.about{display:block}.seg button{padding:0 10px}
   .top,.bar{padding:6px 18px}
   .keyname,.head{display:none}
   .pick{display:block;position:static;border:0;box-shadow:none;padding:0;width:min(44vw,420px)}
@@ -121,6 +121,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
   #sheet{padding:14px 22px 10px}
   dialog{margin:auto;border-radius:16px}
 }
+@media (max-width:385px){ .song{padding:0 2px}.song b{font-size:15px}.song svg{margin-left:4px}.seg button{min-width:38px;padding:0 5px} }
 @media (max-width:350px){ .top,.bar{padding-inline:6px;gap:4px}.key{gap:0}.step{width:40px}.keyname{min-width:62px}.vnext{min-width:0;padding:0 8px;font-size:14px}.seg button{min-width:0;padding:0 7px} }
 @media (max-height:430px){ .top,.bar{min-height:46px;padding-block:1px} }
 

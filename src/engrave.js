@@ -27,18 +27,24 @@ const natural = d => 3.3 * Math.pow(d / Q, .52);   // the space a length likes t
 
 // ---- one song in one key and one view, before any line breaks ----
 function prepare(song, o) {
-  const sh = ABC.shift(song.key, o.semis || 0), sig = ABC.keyAlters(sh.key), piano = o.view !== 'lead';
-  const voices = piano ? ['S', 'A', 'T', 'B'] : ['S'], staffOf = v => v === 'S' || v === 'A' ? 'treble' : 'bass';
+  const sh = ABC.shift(song.key, o.semis || 0), sig = ABC.keyAlters(sh.key);
+  // grand: two staves. pair: two voices on each. The easy view is the tune on one and a chord at a time on the other.
+  const grand = o.view !== 'lead', pair = o.view === 'piano', hand = o.view === 'easy' ? ABC.leftHand(song, sh) : [];
+  const voices = pair ? ['S', 'A', 'T', 'B'] : ['S'], staffOf = v => v === 'S' || v === 'A' ? 'treble' : 'bass';
   const unitBeat = song.meter[1] === 8 ? Q * 1.5 : Q, notes = [];
   for (const v of voices) for (const n of song.voices[v]) notes.push({ ...ABC.move(n, sh), v, staff: staffOf(v), ...shape(n.dur) });
+  for (const c of hand) for (const n of c.notes.length ? c.notes : [{ rest: true }]) notes.push({ ...n, v: 'L', t: c.t, dur: c.dur, staff: 'bass', ...shape(c.dur) });
   // rests that both voices of a staff share are drawn once
   for (const n of notes) if (n.rest && (n.v === 'A' || n.v === 'B') && notes.some(m => m.rest && m.v === (n.v === 'A' ? 'S' : 'T') && m.t === n.t && m.dur === n.dur)) n.hide = true;
   const list = notes.filter(n => !n.hide);
   for (const n of list) {
     if (n.rest) { n.y = 2; n.top = .5; n.bot = 3.5; continue; }
     n.y = yOf(n.step, n.staff);
-    n.up = piano ? n.v === 'S' || n.v === 'T' : n.y >= 2;
+    n.up = pair ? n.v === 'S' || n.v === 'T' : n.y >= 2;
   }
+  // a chord has one stem: it points away from the note furthest from the middle line
+  const stacks = hand.map(c => list.filter(n => n.v === 'L' && !n.rest && n.t === c.t)).filter(l => l.length);
+  for (const l of stacks) { const up = Math.min(...l.map(n => n.y)) + Math.max(...l.map(n => n.y)) >= 4; for (const n of l) n.up = up; }
   // accidentals: bar by bar on each staff, the two voices together
   for (const b of song.bars) for (const staff of ['treble', 'bass']) {
     const seen = {};
@@ -49,13 +55,14 @@ function prepare(song, o) {
     }
   }
   // columns: everything that starts together (a chord can change under a held tune, and needs a place of its own)
-  const cols = [], named = o.chords === false ? [] : song.chords.map(c => c.t);
+  const cols = [], names = hand.length ? hand.filter((c, i) => c.notes.length && c.text !== hand[i - 1]?.text) : song.chords.map(c => ({ t: c.t, text: ABC.moveName(c.text, sh) }));
+  const chords = o.chords === false ? [] : names.map(({ t, text }) => ({ t, text })), named = chords.map(c => c.t);
   for (const t of [...new Set([...list.map(n => n.t), ...named])].sort((a, b) => a - b)) {
     const c = { t, notes: list.filter(n => n.t === t), l: 0, r: 0 }; if (c.notes.length) c.r = HEAD;
     for (const n of c.notes) { n.col = c; n.dx = 0; }
     for (const staff of ['treble', 'bass']) {
       const [a, b] = c.notes.filter(n => n.staff === staff && !n.rest);
-      if (a && b) {
+      if (a && b && a.v !== b.v) {
         const gap = b.y - a.y;                   // in spaces: 0 the same note, .5 neighbours
         const same = gap === 0 && (a.n >= 4) === (b.n >= 4) && a.dots === b.dots;
         if (gap <= .5 && !same) b.dx = HEAD - STEM * (gap === .5 ? 1 : 0) + (gap === 0 ? .15 : 0);
@@ -82,7 +89,7 @@ function prepare(song, o) {
   const beams = [];
   for (const v of voices) {
     let run = [];
-    const close = () => { if (run.length > 1) { const b = { notes: run, up: run[0].up }; if (!piano) b.up = run.reduce((s, n) => s + n.y, 0) / run.length >= 2; for (const n of run) { n.beam = b; n.up = b.up; } beams.push(b); } run = []; };
+    const close = () => { if (run.length > 1) { const b = { notes: run, up: run[0].up }; if (!pair) b.up = run.reduce((s, n) => s + n.y, 0) / run.length >= 2; for (const n of run) { n.beam = b; n.up = b.up; } beams.push(b); } run = []; };
     for (const n of list.filter(n => n.v === v)) {
       const beat = Math.floor((n.t - song.pickup) / unitBeat);
       if (n.rest || n.n < 8) { close(); continue; }
@@ -93,22 +100,22 @@ function prepare(song, o) {
   }
   for (const n of list) if (!n.rest) {
     // two voices share a staff, so stems are short, and shorter still when they point away from it
-    const len = piano ? ((n.up ? n.y <= .5 : n.y >= 3.5) ? 2.5 : 3) : 3.5;
-    n.tip = n.n === 1 ? n.y : n.up ? Math.min(n.y - len, piano ? 9 : 2) : Math.max(n.y + len, piano ? -9 : 2);
+    const len = pair ? ((n.up ? n.y <= .5 : n.y >= 3.5) ? 2.5 : 3) : 3.5;
+    n.tip = n.n === 1 ? n.y : n.up ? Math.min(n.y - len, pair ? 9 : 2) : Math.max(n.y + len, pair ? -9 : 2);
     if (n.n === 16 && !n.beam) n.tip += n.up ? -.6 : .6;
     n.top = Math.min(n.y - .5, n.up ? n.tip : n.y); n.bot = Math.max(n.y + .5, n.up ? n.y : n.tip);
     if (n.acc) n.top = Math.min(n.top, n.y - GL[n.acc].box[3]);
   }
+  for (const l of stacks) if (l[0].n > 1) { const tip = l[0].up ? Math.min(...l.map(n => n.tip)) : Math.max(...l.map(n => n.tip)); for (const n of l) { n.tip = tip; n.top = Math.min(n.top, tip); n.bot = Math.max(n.bot, tip); } }
   // words: one lane for each verse shown; a refrain (the same words in every verse) is written once
   const lanes = (o.verses || []).map((vi, k) => ({ vi, words: song.verses[vi].filter(y => !(k > 0 && song.phrases[y.phrase].refrain)) }));
-  const chords = o.chords === false ? [] : song.chords.map(c => ({ t: c.t, text: ABC.moveName(c.text, sh) }));
   // slurs: where every verse shown holds a syllable over several notes
   const slurs = [];
   if (lanes.length) for (const y of lanes[0].words) if (y.notes.length > 1 && lanes.every(l => l.words.some(z => z.t === y.t && z.end === y.end) || song.phrases[y.phrase].refrain)) {
     const ns = y.notes.map(n => list.find(m => m.v === 'S' && m.t === n.t));
     slurs.push({ notes: ns });
   }
-  return { song, sh, sig, piano, list, cols, at, beams, lanes, chords, slurs };
+  return { song, sh, sig, grand, pair, list, cols, at, beams, lanes, chords, slurs };
 }
 
 // ---- how far apart the columns are ----
@@ -156,8 +163,11 @@ function heights(P, i, j, T, o) {
   const ext = staff => inside.filter(n => n.staff === staff).reduce((e, n) => [Math.min(e[0], n.top), Math.max(e[1], n.bot)], [0, 4]);
   const tr = ext('treble'), H = {};
   if (P.slurs.some(s => s.notes[0].t >= t0 && s.notes[0].t < t1)) tr[0] = Math.min(tr[0], ...P.slurs.filter(s => s.notes[0].t >= t0 && s.notes[0].t < t1).map(s => Math.min(...s.notes.map(n => n.up ? n.top : n.y - .5)) - 1));
-  // in the tune view a slur hangs under notes whose stems go up, and the words go under it
-  if (!P.piano) for (const { notes } of P.slurs) if (notes[0].t >= t0 && notes[0].t < t1 && notes.every(n => n.up)) tr[1] = Math.max(tr[1], Math.max(...notes.map(n => n.y)) + SLUR_UNDER + 1);
+  // where the tune has a staff to itself, a slur hangs under notes whose stems go up, and the words go under it
+  if (!P.pair) for (const { notes } of P.slurs) if (notes[0].t >= t0 && notes[0].t < t1 && notes.every(n => n.up)) tr[1] = Math.max(tr[1], Math.max(...notes.map(n => n.y)) + SLUR_UNDER + 1);
+  // the treble clef's tail hangs under the staff: words or verse numbers that reach back to it go below it
+  const firsts = T.lanes.map(l => [...l.values()].find(y => y.t >= t0 && y.t < t1)).filter(Boolean);
+  if (T.no && firsts.length > 1 || firsts.some(y => prefix(P, i === 0) + .3 + y.off < .45 + GL.gClef.w)) tr[1] = Math.max(tr[1], STAFF.treble.clefY - GL.gClef.box[1] - .4);
   H.chord = P.chords.length ? Math.min(tr[0], -.6) - .55 : null;         // the chord names' line
   H.top = H.chord === null ? Math.min(tr[0], -1.5) - .1 : H.chord - T.chd * .74;
   let y = Math.max(tr[1], 4.4) + .35;
@@ -165,7 +175,7 @@ function heights(P, i, j, T, o) {
   // a system that is all refrain has one line of words, however many verses are shown
   const rows = P.lanes.findLastIndex(L => L.words.some(w => w.t >= t0 && w.t < t1));
   y = rows >= 0 ? H.words[rows] + T.lyr * .26 : y + .6;
-  if (P.piano) {
+  if (P.grand) {
     const ba = ext('bass');
     H.bass = Math.max(y + .3 - Math.min(ba[0], -.4), 7);
     H.bot = H.bass + Math.max(ba[1], 4.3) + .2;
@@ -196,11 +206,11 @@ function breaks(N, n, w, good) {
 }
 
 const KEEP = 1.08;                        // how much larger the notes must get before the bars move to other lines
-// o: view ('piano' or 'lead'), semis, verses [numbers from 0], chords, width and height in pixels, measure,
+// o: view ('piano', 'easy' or 'lead'), semis, verses [numbers from 0], chords, width and height in pixels, measure,
 //    minSpace and maxSpace (pixels a staff space may be), minLyric (pixels the words may be), keep (the number of
 //    systems on the screen now, when only its size has changed)
 function layout(song, o) {
-  const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = o.view === 'lead' ? 2.15 : 1.75;
+  const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = P.pair ? 1.75 : 2.15;
   // the bar lines nearest the ends of phrases: a phrase that starts late in a bar leaves its first note or two behind
   const phraseEnds = new Set(song.phrases.map(p => {
     const k = song.bars.findIndex(b => p.t1 > b.t0 && p.t1 <= b.t1), b = song.bars[k];
@@ -224,7 +234,7 @@ function layout(song, o) {
     }
     return kept && best.s < kept.s * KEEP ? kept : best;
   };
-  let lyr = o.view === 'lead' ? 2.15 : 2, best = solve(lyr);
+  let lyr = P.pair ? 2 : 2.15, best = solve(lyr);
   // small screens: the words may grow against the notes until they can be read
   const want = clamp((o.minLyric || 0) / best.s, lyr, lyr * 1.3);
   if (want > lyr + .05) best = solve(lyr = want);
@@ -256,7 +266,7 @@ function draw(L, o = {}) {
   const text = (cls, x, y, size, str, extra = '') => `<text class="${cls}" transform="translate(${r2(x)} ${r2(y)}) scale(.05)" style="font-size:${r2(size * 20)}px"${extra}>${esc(str)}</text>`;
   for (const S of L.systems) {
     const t0 = song.bars[S.i].t0, t1 = song.bars[S.j - 1].t1, g = [], end = S.pre + S.m.w, X = n => S.pre + S.m.x[P.at.get(n.t) - S.m.a];
-    const staves = P.piano ? [['treble', 0], ['bass', S.H.bass]] : [['treble', 0]], foot = staves.at(-1)[1] + 4;
+    const staves = P.grand ? [['treble', 0], ['bass', S.H.bass]] : [['treble', 0]], foot = staves.at(-1)[1] + 4;
     for (const [name, sy] of staves) {
       const St = STAFF[name], f = ABC.FIFTHS[P.sh.key];
       g.push('<g class="staff">'); for (let l = 0; l < 5; l++) g.push(rect(0, sy + l - .05, end, .1)); g.push('</g>');
@@ -268,7 +278,7 @@ function draw(L, o = {}) {
       }
     }
     // bar lines stop at each staff, so they never cross the words
-    if (P.piano) { g.push(rect(-.08, 0, .16, foot)); const k = foot / GL.brace.box[3]; g.push(`<use href="#m-brace" transform="translate(-1.05 ${r2(foot)}) scale(${r2(Math.min(k * .7, 2.7))} ${r2(k)})"/>`); }
+    if (P.grand) { g.push(rect(-.08, 0, .16, foot)); const k = foot / GL.brace.box[3]; g.push(`<use href="#m-brace" transform="translate(-1.05 ${r2(foot)}) scale(${r2(Math.min(k * .7, 2.7))} ${r2(k)})"/>`); }
     S.m.bars.forEach((x, k) => {
       const last = S.i + k + 1 === song.bars.length;
       for (const [, sy] of staves) {
@@ -282,7 +292,7 @@ function draw(L, o = {}) {
       if (b.notes[0].t < t0 || b.notes[0].t >= t1) continue;
       const ns = b.notes, d = b.up ? -1 : 1, sx = n => X(n) + n.dx + (b.up ? HEAD - STEM / 2 : STEM / 2);
       const x0 = sx(ns[0]), x1 = sx(ns.at(-1)), slope = clamp((ns.at(-1).y - ns[0].y) * .4, -1, 1) / (x1 - x0);
-      const need = P.piano ? 2.35 : 2.9, y0 = d * Math.max(...ns.map(n => d * (n.y - slope * (sx(n) - x0)) + need + (ns.some(m => m.n === 16) ? .25 : 0)));
+      const need = P.pair ? 2.35 : 2.9, y0 = d * Math.max(...ns.map(n => d * (n.y - slope * (sx(n) - x0)) + need + (ns.some(m => m.n === 16) ? .25 : 0)));
       const at = x => y0 + slope * (x - x0), off = offY(ns[0], S);
       const bar = (xa, xb, lvl) => { const ya = at(xa) - d * lvl * .75 + off, yb = at(xb) - d * lvl * .75 + off, h = -d * BEAM; g.push(`<path d="M${r2(xa)} ${r2(ya)}L${r2(xb)} ${r2(yb)}V${r2(yb + h)}L${r2(xa)} ${r2(ya + h)}Z"/>`); };
       bar(x0 - STEM / 2, x1 + STEM / 2, 0);
@@ -304,13 +314,13 @@ function draw(L, o = {}) {
       if (n.n >= 8 && !n.beam) h.push(use(`flag${n.n}${n.up ? 'u' : 'd'}`, n.up ? x + HEAD - STEM : x, off + n.tip));
       if (!n.shared) h.push(use(n.n === 1 ? 'whole' : n.n === 2 ? 'half' : 'black', x, y));
       if (n.acc) h.push(use(n.acc, X(n) + n.accX, y));
-      if (n.dotX) h.push(use('dot', X(n) + n.dotX, y + (Number.isInteger(n.y) ? (n.up || !P.piano ? -.5 : .5) : 0)));
+      if (n.dotX) h.push(use('dot', X(n) + n.dotX, y + (Number.isInteger(n.y) ? (n.up || !P.pair ? -.5 : .5) : 0)));
       g.push(`<g class="n" data-t="${n.t}" data-e="${n.t + n.dur}" data-v="${n.v}">${h.join('')}</g>`);
       if (n.tie) { const m = P.list.find(m => m.v === n.v && m.t === n.t + n.dur); const xb = m && m.t < t1 ? X(m) : end; g.push(curve(x + HEAD + .1, xb - .1, y + (n.up ? -.6 : .6), y + (n.up ? -.6 : .6), n.up ? -.7 : .7)); }
     }
     for (const sl of P.slurs) {
       const ns = sl.notes; if (ns[0].t < t0 || ns[0].t >= t1) continue;
-      const over = P.piano || !ns.every(n => n.up), here = ns.filter(n => n.t < t1), e = n => {
+      const over = P.pair || !ns.every(n => n.up), here = ns.filter(n => n.t < t1), e = n => {
         const tip = n.beam ? n.beamTip : n.tip; return over ? (n.up ? tip - .45 : n.y - .85) : n.y + SLUR_UNDER; };
       const xa = X(ns[0]) + (over && ns[0].up ? HEAD : HEAD / 2), lastN = here.at(-1), xb = here.length < ns.length ? end : X(lastN) + (over && lastN.up ? HEAD : HEAD / 2);
       const d = over ? -1 : 1, ya = e(ns[0]), yb = e(lastN), mid = here.slice(1, -1).map(e), peak = mid.length ? Math.max(...mid.map(v => d * v)) - Math.max(d * ya, d * yb) : 0;

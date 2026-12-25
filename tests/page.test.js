@@ -16,8 +16,8 @@ let bad = 0; const ok = (c, s) => { if (!c) bad++; console.log(`${c ? 'ok  ' : '
   await Promise.all(SCREENS.map(async ([name, w, h]) => {
     const p = await open(w, h);
     const res = await p.evaluate(async () => {
-      const C = window.__carols, sheet = document.getElementById('sheet'), out = [], small = { one: 99, all: 99, words: 99 }; let n = 0;
-      for (const song of C.songs) for (let semis = -6; semis < 6; semis++) for (const view of ['piano', 'lead', 'words']) for (const verse of [...song.verses.keys(), -1]) {
+      const C = window.__carols, sheet = document.getElementById('sheet'), out = [], small = { one: 99, all: 99, words: 99, easy: 99, header: 0 }; let n = 0;
+      for (const song of C.songs) for (let semis = -6; semis < 6; semis++) for (const view of ['piano', 'easy', 'lead', 'words']) for (const verse of [...song.verses.keys(), -1]) {
         if (view === 'words' && semis % 3) continue;
         C.S.song = song.id; C.S.view = view; C.S.per[song.id] = { semis, verse, tempo: 100 }; C.setVerse(verse); n++;
         const say = s => out.push(`${song.id} ${semis} ${view} ${verse}: ${s}`), box = sheet.getBoundingClientRect();
@@ -29,6 +29,7 @@ let bad = 0; const ok = (c, s) => { if (!c) bad++; console.log(`${c ? 'ok  ' : '
           continue;
         }
         if (sheet.scrollHeight > sheet.clientHeight + 1) say('has to be scrolled');
+        small.header = Math.max(small.header, document.querySelector('.top').offsetHeight); if (view === 'easy' && verse >= 0) small.easy = Math.min(small.easy, C.shown.L.s);
         if (view === 'piano') { const k = verse < 0 ? 'all' : 'one'; small[k] = Math.min(small[k], C.shown.L.s); }
         // everything drawn is inside the page, and nothing in one system touches the next
         let last = -1e9;
@@ -44,6 +45,9 @@ let bad = 0; const ok = (c, s) => { if (!c) bad++; console.log(`${c ? 'ok  ' : '
           const no = [...g.querySelectorAll('.vno')].map(t => t.getBoundingClientRect()), left = sheet.querySelector('.staff rect').getBoundingClientRect().left;
           if (no.some(r => r.left < left + sp * .1)) say(`a verse number is on the line at the left (${no.map(r => ((r.left - left) / sp).toFixed(1))})`);
           if (no.some(r => ly.some(w => hit(r, w, .3)))) say('a verse number touches a word');
+          // the treble clef's tail hangs under the staff, where the words and their numbers start
+          const clef = g.querySelector('use[href="#m-gClef"]').getBoundingClientRect(), tail = { left: clef.left + sp * .3, right: clef.right - sp * .9, top: clef.top, bottom: clef.bottom }, nos = [...g.querySelectorAll('.vno')].map(t => { const r = t.getBoundingClientRect(), base = t.getCTM().f + sheet.querySelector('svg').getBoundingClientRect().top; return { left: r.left, right: r.right, top: base - C.shown.L.lyr * sp * .62, bottom: base, s: t.textContent }; }), u = [...ly, ...nos].find(w => hit(tail, w, .3));
+          if (u) say(`the clef touches "${u.s}"`);
         }
         const dots = sheet.querySelectorAll('use[href="#m-dot"]').length, want = C.shown.L.P.list.filter(n => n.dots && !n.shared).length; if (dots !== want) say(`${dots} dots for ${want} dotted notes and rests`);
         for (const row of Object.values(rows)) { row.sort((a, b) => a[0] - b[0]); for (let i = 1; i < row.length; i++) if (row[i][0] < row[i - 1][1] - .3) say(`"${row[i - 1][2]}" touches "${row[i][2]}"`); }
@@ -53,6 +57,7 @@ let bad = 0; const ok = (c, s) => { if (!c) bad++; console.log(`${c ? 'ok  ' : '
     ok(!res.out.length, `${name} ${w}x${h}: ${res.n} pages all fit${res.out.length ? '\n     ' + res.out.slice(0, +process.env.MORE || 12).join('\n     ') + `\n     (${res.out.length})` : ''}`);
     ok(res.small.one >= LEAST[name][0] && res.small.all >= LEAST[name][1], `${name}: the smallest piano page has ${res.small.one.toFixed(1)} px between staff lines with one verse, ${res.small.all.toFixed(1)} with all`);
     ok(res.small.words >= WORDS[name], `${name}: the smallest letters in the words view are ${res.small.words} px`);
+    ok(res.small.easy > res.small.one, `${name}: the smallest easy page is larger than the smallest piano one, ${res.small.easy.toFixed(1)} px`); ok(res.small.header <= 58, `${name}: the title fits two lines (${res.small.header} px)`);
     ok(!p.errors.length, `${name}: no errors ${p.errors}`); await p.close();
   }));
   const p = await open(390, 844, '#hark-the-herald-F-lead-2'), S = () => p.evaluate(() => ({ ...window.__carols.S, title: document.title, hash: location.hash, first: document.querySelector('.ly')?.textContent }));

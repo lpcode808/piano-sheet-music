@@ -12,6 +12,8 @@ V:S clef=treble
 V:A clef=treble
 V:T clef=bass
 V:B clef=bass
+%%easy Bb | Bb | F | Bb | Eb | Bb | Eb | Bb |
+%%easy F | Bb | Bb F | Bb
 %
 [V:S] "Bb"(F3/4G//)F/ D3/2 | (F3/4G//)F/ D3/2 |
 w: Si-_lent night, ho-_ly night,

@@ -64,6 +64,22 @@ for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.abc'))) {
       if (i0 === i1 && (i0 === 7 || i0 === 0) && Math.sign(n[2].midi - n[0].midi) === Math.sign(n[3].midi - n[1].midi)) say(times[i], `parallel ${i0 ? 'fifths' : 'octaves'}, ${x} and ${y}`);
     }
   });
+  // the easy view's chords: every note of the tune is in the chord it's played over, is its seventh, passes by step,
+  // or is a short note that arrives early at the next one
+  const T = song.voices.S.filter(n => !n.rest); if (!song.easy.some(c => c.text !== 'z')) out.push('  has no easy chords');
+  for (const c of song.easy) {
+    if (c.text === 'z') continue;
+    const root = ABC.pc(c.text.replace('m', '')), tones = QUAL[c.text.endsWith('m') ? 'm' : ''].map(x => (x + root) % 12), clash = p => tones.some(x => [1, 11].includes((p - x + 12) % 12));
+    T.forEach((n, i) => {
+      const p = n.midi % 12, step = m => m && Math.abs(m.step - n.step) === 1; if (n.t < c.t || n.t >= c.t + c.dur || tones.includes(p) || p === (root + 10) % 12) return;
+      if (!step(T[i + 1]) && !(n.dur < song.beat && T[i + 1]?.midi === n.midi) && !(step(T[i - 1]) && n.dur <= song.beat && !clash(p))) say(n.t, `the tune's ${ABC.pitchName(n)} doesn't go with the easy chord ${c.text}`);
+    });
+  }
+  // in every key the left hand stays under the tune, on or near its staff, within an octave
+  for (let k = -6; k < 6; k++) { const sh = ABC.shift(song.key, k); for (const c of ABC.leftHand(song, sh)) if (c.notes.length) {
+    const m = c.notes.map(n => n.midi), low = Math.min(...T.filter(n => n.t < c.t + c.dur && n.t + n.dur > c.t).map(n => n.midi + k));
+    if (m.at(-1) >= low || m[0] < 36 || m.at(-1) - m[0] > 12 || c.notes.some(n => Math.abs(n.alter) > 1)) say(c.t, `in ${sh.key} the easy ${c.text} is ${c.notes.map(ABC.pitchName)}, under a tune that comes down to ${low}`);
+  } }
   bad += out.length;
   const s = song.voices.S.filter(n => !n.rest).sort((a, b) => a.midi - b.midi);
   console.log(`${out.length ? 'LOOK' : 'ok  '} ${song.title}: ${song.key}, ${song.bars.length} bars, ${song.verses.length} verses, tune ${ABC.pitchName(s[0])} to ${ABC.pitchName(s.at(-1))}, ${src ? `${notes} notes checked against the hymnal` : 'a new arrangement'}`);

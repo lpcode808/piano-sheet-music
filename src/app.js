@@ -6,7 +6,7 @@ const songs = window.SONGS.map(([id, text]) => ABC.parse(text, id)), byId = Obje
 const sheet = $('sheet');
 
 // ---- what is chosen: kept between visits, and in the address so a song can be sent in the key it's wanted in ----
-const VIEWS = ['piano', 'lead', 'words'], S = { song: songs[0].id, view: 'piano', chords: true, dark: null, per: {} };   // dark: null follows the device
+const VIEWS = ['piano', 'easy', 'lead', 'words'], S = { song: songs[0].id, view: 'piano', chords: true, dark: null, per: {} };   // dark: null follows the device
 const near = d => ((d + 6) % 12 + 12) % 12 - 6;  // the nearest way to a key: down 6 to up 5 semitones
 const stepsTo = (id, key) => near(ABC.KEYS.indexOf(key) - ABC.pc(byId[id].key));
 const mine = id => S.per[id] ||= { semis: 0, verse: 0, tempo: 100 };
@@ -229,7 +229,7 @@ function audio() {
   out.connect(lim).connect(ac.destination);
   piano = Instruments.piano.create(ac, { out, seed: 12 });
 }
-const reach = () => { const song = byId[S.song], d = mine(S.song).semis, m = Object.values(song.voices).flat().filter(n => !n.rest).map(n => n.midi + d); return [Math.min(...m), Math.max(...m)]; };
+const reach = () => { const song = byId[S.song], d = mine(S.song).semis, m = [...Object.values(song.voices).flat().filter(n => !n.rest).map(n => n.midi + d), ...ABC.leftHand(song, ABC.shift(song.key, d)).flatMap(c => c.notes.map(n => n.midi))]; return [Math.min(...m), Math.max(...m)]; };
 // the notes are worked out a few at a time while nothing else is happening, so Play usually starts at once
 function warm(then) {
   const me = ++warming, [lo, hi] = reach();
@@ -254,13 +254,15 @@ function start() {
     const twin = ev.find(e => e.t === n.t && e.midi === midi);
     if (twin) { twin.dur = Math.max(twin.dur, n.dur); twin.vel = Math.max(twin.vel, VEL[v]); } else ev.push({ t: n.t, midi, dur: n.dur, vel: VEL[v], tune: v === 'S' && n.dur });
   }
+  for (const c of ABC.leftHand(song, ABC.shift(song.key, me.semis))) for (const n of c.notes) ev.push({ t: c.t, midi: n.midi, dur: c.dur, vel: .36, hand: true });   // the easy view's left hand
   ev.sort((a, b) => a.t - b.t || a.midi - b.midi);
   const at = ac.currentTime + .12, r = run = { song, spt, at, i: 0, ev, end: at + song.len * spt };
   document.body.classList.add('playing'); $('play').setAttribute('aria-label', 'Stop');
   const pump = () => {
     if (run !== r) return;
     while (r.i < ev.length && r.at + ev[r.i].t * spt < ac.currentTime + .4) {
-      const e = ev[r.i++], dur = S.view === 'lead' ? e.tune : e.dur;   // the tune view plays the tune alone, also when it's chosen halfway
+      const e = ev[r.i++], easy = S.view === 'easy';
+      const dur = e.hand ? easy && e.dur : easy || S.view === 'lead' ? e.tune : e.dur;   // what the view shows, also when it's changed halfway
       if (dur) { piano.note(r.at + e.t * spt, e.midi, e.vel, dur * spt * .97 + (e.t + dur >= song.len ? .9 : .02)); e.played = true; }
     }
     if (ac.currentTime > r.end + .8) return stop(false);

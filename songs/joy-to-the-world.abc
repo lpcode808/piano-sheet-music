@@ -12,6 +12,9 @@ V:S clef=treble
 V:A clef=treble
 V:T clef=bass
 V:B clef=bass
+%%easy D | D | D A | D | G | A | D |
+%%easy D | D | D | D | D | D |
+%%easy A | A | D | D | D A | D
 %
 [V:S] "D"d c3/4B// | A3/2 "Em/G"G/ | "D/A"F "A7"E | "D"D3/2
 w: Joy to the world! the Lord is come;

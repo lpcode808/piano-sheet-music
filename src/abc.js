@@ -4,7 +4,8 @@
 // with the words under the soprano's line, one w: line for each verse (a single w: line is sung in every verse).
 // A new soprano line starts a new phrase; the page prefers to end its systems there, and the words view breaks there.
 // Read: notes, rests (z), ^ _ = accidentals, octaves (, and '), lengths (2, 3/2, /), dotted pairs (> and <), ties (-),
-// chord symbols in quotes, bar lines. Slurs in ( ) are for other programs: the page draws its own from the words.
+// chord symbols in quotes, bar lines. %%easy lines hold the easy view's chords, bar by bar: the chords in a bar share
+// it equally, a dot holds the one before for another share, and z is a rest. Slurs in ( ) are for other programs: the page draws its own from the words.
 (function (root) {
 'use strict';
 const Q = 48;                                   // ticks in a quarter note
@@ -22,7 +23,10 @@ function parse(text, id) {
   const song = { id, title: '', credits: [], meter: [4, 4], key: 'C', bpm: 100, beat: Q, voices: {}, chords: [], phrases: [], verses: [], bars: [] };
   let unit = Q / 2, alters = keyAlters('C'), state = {}, last = null;
   const fail = (n, why) => { throw new Error(`${id}.abc:${n + 1}: ${why}`); };
+  const easy = [];
   text.split(/\r?\n/).forEach((raw, n) => {
+    const ez = /^%%easy\s+(.*?)\s*\|?\s*$/.exec(raw);
+    if (ez) return void easy.push(...ez[1].split('|').map(b => b.trim().split(/\s+/)));
     const line = raw.replace(/(^|\s)%.*$/, '').trim();
     if (!line) return;
     const head = /^([A-Za-z]):\s*(.*)$/.exec(line);
@@ -88,6 +92,16 @@ function parse(text, id) {
     const want = i === 0 && song.pickup ? song.pickup : i === song.bars.length - 1 && song.pickup ? full - song.pickup : full;
     if (b.t1 - b.t0 !== want) throw new Error(`${id}.abc: bar ${b.n} is ${(b.t1 - b.t0) / Q} beats long, not ${want / Q}`);
   });
+  if (easy.length && easy.length !== song.bars.length) throw new Error(`${id}.abc: easy chords for ${easy.length} bars, not ${song.bars.length}`);
+  song.easy = song.bars.flatMap((b, i) => {
+    const toks = easy[i] || ['z'], share = (b.t1 - b.t0) / toks.length, out = [];
+    toks.forEach((text, k) => {
+      if (text === '.' && k) return void (out.at(-1).dur += share);
+      if (!/^([A-G][#b]?m?|z)$/.test(text)) throw new Error(`${id}.abc: can't read the easy chord ${text} in bar ${b.n}`);
+      out.push({ t: b.t0 + k * share, dur: share, text });
+    });
+    return out;
+  });
   // words: one syllable (or a hold, _) for each soprano note
   const count = Math.max(...song.phrases.map(p => p.words.length));
   for (let i = 0; i < count; i++) song.verses.push([]);
@@ -136,8 +150,24 @@ function moveName(name, sh) {                    // a chord symbol: its root and
     return LET[to] + ACC[((want - NAT[to]) % 12 + 18) % 12 - 6];
   });
 }
+// The easy view's left hand, in a key: each chord as its root, third and fifth, stacked in that order from F2 to E3 up,
+// which is one shape to learn. Where the tune comes down to meet it, the top note goes under the others instead.
+function leftHand(song, sh) {
+  const tune = song.voices.S.filter(n => !n.rest);
+  return song.easy.map(c => {
+    if (c.text === 'z') return { ...c, notes: [] };
+    const [, l, a, m] = /^([A-G])([#b]?)(m?)$/.exec(c.text), li = LET.indexOf(l);
+    const note = move({ step: 21 + li, midi: 48 + NAT[li] + (a === '#' ? 1 : a === 'b' ? -1 : 0) }, sh);
+    while (note.midi > 52) { note.midi -= 12; note.step -= 7; } while (note.midi < 41) { note.midi += 12; note.step += 7; }
+    const notes = [[0, 0], [2, m ? 3 : 4], [4, 7]].map(([s, h]) => ({ step: note.step + s, midi: note.midi + h, alter: 0 }));
+    const low = Math.min(...tune.filter(n => n.t < c.t + c.dur && n.t + n.dur > c.t).map(n => n.midi + sh.semis));
+    while (notes.at(-1).midi >= low) { const n = notes.pop(); notes.unshift({ ...n, step: n.step - 7, midi: n.midi - 12 }); }
+    for (const n of notes) n.alter = n.midi - (12 * (Math.floor(n.step / 7) + 1) + NAT[n.step % 7]);
+    return { ...c, text: moveName(c.text, sh), notes };
+  });
+}
 const spoken = k => k.replace('b', '♭').replace('#', '♯');
 const pitchName = n => LET[n.step % 7] + ACC[n.alter] + Math.floor(n.step / 7);
 
-root.ABC = { Q, parse, shift, move, moveName, keyAlters, FIFTHS, ORDER, KEYS, NAT, LET, pc, spoken, pitchName };
+root.ABC = { Q, parse, shift, move, moveName, leftHand, keyAlters, FIFTHS, ORDER, KEYS, NAT, LET, pc, spoken, pitchName };
 })(typeof window !== 'undefined' ? window : globalThis);

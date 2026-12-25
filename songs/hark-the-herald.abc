@@ -12,6 +12,9 @@ V:S clef=treble
 V:A clef=treble
 V:T clef=bass
 V:B clef=bass
+%%easy F | F C | F | C F | F | Dm G | C | G C |
+%%easy F | C | F | C | Bb | Gm | C F | F |
+%%easy Bb | Gm | C F | F C F .
 %
 [V:S] "F"C F F3/2 "C"E/ | "F/A"F "F"A "F/C"(A "C"G) |
 w: Hark! the her-ald an-gels sing,_

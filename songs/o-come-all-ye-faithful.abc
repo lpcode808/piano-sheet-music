@@ -12,6 +12,9 @@ V:S clef=treble
 V:A clef=treble
 V:T clef=bass
 V:B clef=bass
+%%easy z | G | D | G | G | Em D | D | D A | D |
+%%easy G | D G | D Em | D . . G |
+%%easy G | G | G | G | C D | D C | G D | G
 %
 [V:S] "G"G | G2 D G | "D/F#"A2 D2 |
 w: O come, all ye faith-ful,

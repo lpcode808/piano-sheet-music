@@ -47,14 +47,14 @@ svg.i{width:20px;height:20px;fill:currentColor;display:block}
 .bare .top,.bare .bar{display:none}
 
 .song{min-height:44px;padding:0 6px;text-align:left;min-width:0}
-.song b{display:block;font:400 17.5px/1.15 "Carol Bold",var(--serif);text-wrap:balance}
+.song b{display:block;font:400 16px/1.15 "Carol Bold",var(--serif);text-wrap:balance}
 .song svg{display:inline-block;width:11px;height:11px;margin-left:6px;color:var(--quiet)}
-.about{display:none;color:var(--quiet);font-size:13px;line-height:1.4;margin-right:auto;padding-left:6px}
-.about span{display:block}
+.about{display:none;color:var(--quiet);font-size:13px;line-height:1.4;margin-right:auto;padding-left:6px;min-width:0}
+.about span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .about b,.head b{color:var(--ink);font-weight:650}
 
 .seg{display:flex;flex:none;border:1px solid var(--rule);border-radius:10px;overflow:hidden}
-.seg button{min-height:38px;min-width:44px;padding:0 8px;font-size:13.5px}
+.seg button{min-height:38px;min-width:42px;padding:0 7px;font-size:13px}
 .seg button+button{border-left:1px solid var(--rule)}
 [aria-pressed=true],[aria-checked=true]{background:var(--on);color:var(--on-ink)}
 
@@ -131,7 +131,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
 
 @media (min-width:480px){ .vone{display:none}.vall{display:flex}.vall button{min-width:42px}.song b{font-size:22px}.seg button{padding:0 14px;font-size:14.5px} }
 @media (min-width:760px){
-  .song{flex:none}.about{display:block}
+  .song{flex:none}.about{display:block}.seg button{padding:0 10px}
   .top,.bar{padding:6px 18px}
   .keyname,.head{display:none}
   .pick{display:block;position:static;border:0;box-shadow:none;padding:0;width:min(44vw,420px)}
@@ -140,6 +140,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
   #sheet{padding:14px 22px 10px}
   dialog{margin:auto;border-radius:16px}
 }
+@media (max-width:385px){ .song{padding:0 2px}.song b{font-size:15px}.song svg{margin-left:4px}.seg button{min-width:38px;padding:0 5px} }
 @media (max-width:350px){ .top,.bar{padding-inline:6px;gap:4px}.key{gap:0}.step{width:40px}.keyname{min-width:62px}.vnext{min-width:0;padding:0 8px;font-size:14px}.seg button{min-width:0;padding:0 7px} }
 @media (max-height:430px){ .top,.bar{min-height:46px;padding-block:1px} }
 
@@ -161,7 +162,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
   <button class="song" id="song" aria-haspopup="dialog"><b><span></span>⁠<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M1 3.5 6 9l5-5.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></b></button>
   <div class="about" id="about"></div>
   <div class="seg" id="view" role="group" aria-label="What to show">
-    <button data-view="piano">Piano</button><button data-view="lead">Tune</button><button data-view="words">Words</button>
+    <button data-view="piano">Piano</button><button data-view="easy">Easy</button><button data-view="lead">Tune</button><button data-view="words">Words</button>
   </div>
 </header>
 <main id="sheet"></main>
@@ -189,14 +190,15 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
   </div>
 </dialog>
 <section id="print" aria-hidden="true"></section>
-<script>window.SONGS = [["joy-to-the-world","X:1\nT:Joy to the World\nC:Words: Isaac Watts, 1719\nC:Tune: Antioch, from Handel\nC:Setting: Lowell Mason, 1836\nM:2/4\nL:1/4\nQ:1/4=80\nK:D\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%\n[V:S] \"D\"d c3/4B// | A3/2 \"Em/G\"G/ | \"D/A\"F \"A7\"E | \"D\"D3/2\nw: Joy to the world! the Lord is come;\nw: Joy to the earth! the Sav-ior reigns;\nw: No more let sins and sor-rows grow,\nw: He rules the world with truth and grace,\n[V:A] F A3/4G// | F3/2 E/ | D C | D3/2\n[V:T] D D3/4D// | D3/2 B,/ | A,3/2 G,/ | F,3/2\n[V:B] D, D,3/4D,// | D,3/2 G,,/ | A,, A,, | D,3/2\n%\n[V:S] \"D/F#\"A/ | \"G\"B3/2 B/ | \"A\"c3/2 c/ | \"D\"d3/2\nw: Let earth re-ceive her King;\nw: Let men their songs em-ploy;\nw: Nor thorns in-fest the ground;\nw: And makes the na-tions prove\n[V:A] D/ | G3/2 G/ | E3/2 E/ | F3/2\n[V:T] D/ | D3/2 D/ | A,3/2 A,/ | A,3/2\n[V:B] F,/ | G,3/2 G,/ | A,3/2 A,/ | D,3/2\n%\n[V:S] d/ | (d/c/) (B/A/) | (A3/4G//F/) d/ | (d/c/) (B/A/) | (A3/4G//F/)\nw: Let ev-_'ry_ heart__ pre-pare_ Him_ room,__\nw: While fields_ and_ floods,__ rocks, hills,_ and_ plains__\nw: He comes_ to_ make__ His bless-_ings_ flow__\nw: The glo-_ries_ of__ His right-_eous-_ness,__\n[V:A] F/ | (F/A/) (G/F/) | (F3/4E//D/) F/ | (F/A/) (G/F/) | (F3/4E//D/)\n[V:T] A,/ | A, D | D3/2 A,/ | A, D | D3/2\n[V:B] D,/ | D, D, | D,3/2 D,/ | D, D, | D,3/2\n%\n[V:S] F/ | F/F/F/(F//G//) | A3/2 (G//F//) | \"A\"E/E/E/(E//F//) | \"A7\"G3/2\nw: And heav'n and na-ture_ sing, And_ heav'n and na-ture_ sing,\nw: Re-peat the sound-ing_ joy, Re-_peat the sound-ing_ joy,\nw: Far as the curse is_ found, Far_ as the curse is_ found,\nw: And won-ders of His_ love, And_ won-ders of His_ love,\n[V:A] D/ | D/D/D/(D//E//) | F3/2 (E//D//) | C/C/C/(C//D//) | E3/2\n[V:T] z/ | z3/2 A,/ | A,/A,/A,/A,/ | A,2 | A,3/2\n[V:B] z/ | z3/2 D,/ | D,/D,/D,/D,/ | A,3/2 A,,/ | A,,/A,,/A,,/\n%\n[V:S] (F//E//) | \"D\"(D/d) \"G/D\"B/ | \"D\"(A3/4G//F/) \"Em/G\"G/ | \"D/A\"F \"A7\"E | \"D\"D2 |]\nw: And_ heav'n,_ and heav'n__ and na-ture sing.\nw: Re-_peat,_ re-peat__ the sound-ing joy.\nw: Far_ as,_ far as__ the curse is found.\nw: And_ won-_ders, won-__ders of His love.\n[V:A] (D//C//) | (D/F) G/ | (F3/4E//D/) E/ | D C | D2 |]\n[V:T] (A,//G,//) | (F,/A,) D/ | D3/2 B,/ | A, (A,/G,/) | F,2 |]\n[V:B] A,,/ | D,3/2 D,/ | D,3/2 G,,/ | A,, A,, | D,2 |]\n"],["silent-night","X:2\nT:Silent Night\nC:Words: Joseph Mohr, 1816; tr. John F. Young, 1859\nC:Tune: Stille Nacht, Franz Gruber, 1818\nC:Setting: Concordia Kinderchöre, 1908\nM:6/8\nL:1/4\nQ:3/8=46\nK:Bb\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%\n[V:S] \"Bb\"(F3/4G//)F/ D3/2 | (F3/4G//)F/ D3/2 |\nw: Si-_lent night, ho-_ly night,\nw: Si-_lent night, ho-_ly night,\nw: Si-_lent night, ho-_ly night,\n[V:A] (D3/4E//)D/ B,3/2 | (D3/4E//)D/ B,3/2 |\n[V:T] F, F,/ F,3/2 | F, F,/ F,3/2 |\n[V:B] B,, B,,/ B,,3/2 | B,, B,,/ B,,3/2 |\n%\n[V:S] \"F7\"c c/ A3/2 | \"Bb\"B B/ F3/2 |\nw: All is calm, all is bright\nw: Shep-herds quake at the sight;\nw: Son of God, love's pure light\n[V:A] E E/ E3/2 | D D/ D3/2 |\n[V:T] A, A,/ C3/2 | B, B,/ B,3/2 |\n[V:B] F, F,/ F,3/2 | B,, B,,/ B,,3/2 |\n%\n[V:S] \"Eb\"G G/ (B3/4A//)G/ | \"Bb\"F3/4G//F/ D3/2 |\nw: Round yon vir-_gin moth-er and Child.\nw: Glo-ries stream_ from heav-en a-far,\nw: Ra-diant beams_ from Thy ho-ly face\n[V:A] E E/ (G3/4F//)E/ | D3/4E//D/ B,3/2 |\n[V:T] B, B,/ B, B,/ | B,3/4B,//B,/ B,3/2 |\n[V:B] E, E,/ E, E,/ | B,,3/4B,,//B,,/ B,,3/2 |\n%\n[V:S] \"Eb\"G G/ B3/4A//G/ | \"Bb\"F3/4G//F/ D3/2 |\nw: Ho-ly In-fant, so ten-der and mild,\nw: Heav'n-ly hosts_ sing Al-le-lu-ia;\nw: With the dawn_ of re-deem-ing grace,\n[V:A] E E/ G3/4F//E/ | D3/4E//D/ B,3/2 |\n[V:T] B, B,/ B,3/4B,//B,/ | B,3/4B,//B,/ B,3/2 |\n[V:B] E, E,/ E,3/4E,//E,/ | B,,3/4B,,//B,,/ B,,3/2 |\n%\n[V:S] \"F7\"c c/ e3/4c//A/ | \"Bb\"(B3/2 d3/2) |\nw: Sleep in heav-en-ly peace,_\nw: Christ the Sav-ior is born,_\nw: Je-sus, Lord, at Thy birth,_\n[V:A] F F/ F3/4F//F/ | F3 |\n[V:T] A, A,/ A,3/4A,//E/ | (D3/2 B,3/2) |\n[V:B] F, F,/ F,3/4F,//F,/ | B,3 |\n%\n[V:S] \"Bb/D\"(B/F/)D/ \"F7\"F3/4E//C/ | \"Bb\"B,3 |]\nw: Sleep_ in heav-en-ly peace.\nw: Christ_ the Sav-ior is born!\nw: Je-_sus, Lord, at Thy birth.\n[V:A] B, B,/ A,3/4A,//A,/ | B,3 |]\n[V:T] F, F,/ F,3/4F,//E,/ | D,3 |]\n[V:B] D, B,,/ F,,3/4F,,//F,,/ | B,,3 |]\n"],["o-come-all-ye-faithful","X:3\nT:O Come, All Ye Faithful\nC:Words: Latin, 18th c.; tr. Frederick Oakeley, 1841\nC:Tune: Adeste Fideles, John F. Wade, c. 1743\nC:Setting: A Hymnal (Episcopal), 1916\nM:4/4\nL:1/4\nQ:1/4=100\nK:G\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%\n[V:S] \"G\"G | G2 D G | \"D/F#\"A2 D2 |\nw: O come, all ye faith-ful,\nw: Sing, choirs_ of an-gels,\nw: Yea, Lord,_ we greet Thee,\n[V:A] D | D2 D D | D2 D2 |\n[V:T] B, | B,2 B, B, | A,2 A,2 |\n[V:B] G, | G,2 B, G, | F,2 F,2 |\n%\n[V:S] \"G\"B \"D/F#\"A \"G\"B \"C\"c | \"G/D\"B2 \"D\"A\nw: Joy-ful and tri-um-phant,\nw: Sing in ex-ul-ta-tion,\nw: Born this hap-py morn-ing;\n[V:A] D D D E | D2 D\n[V:T] G, A, G, G, | G,2 F,\n[V:B] G, F, G, C, | D,2 D,\n%\n[V:S] \"Em\"G | G2 \"D\"F \"A\"E | \"D\"(F \"G/B\"G) \"D/F#\"A \"Em7/G\"B | \"D/A\"F2 \"A7\"(E3/2 D/) | \"D\"D3 z |\nw: O come ye, O come_ ye to Beth-le-_hem;\nw: O sing, all ye cit-i-zens of heav'n a-_bove:\nw: Je-_sus, to Thee_ be_ glo-ry_ giv'n;\n[V:A] B, | (B, ^C) D ^C | D D D D | D2 (^C3/2 D/) | D3 z |\n[V:T] G, | G,2 A, A, | A, G, F, E, | A,2 (G,3/2 F,/) | F,3 z |\n[V:B] E, | E,2 D, A,, | D, B,, F,, G,, | A,,2 (A,,3/2 D,/) | D,3 z |\n%\n[V:S] \"G/B\"d2 \"Am\"c \"G\"B | \"Am7\"c2 \"G\"B2 |\nw: Come and be-hold Him,\nw: Glo-ry to God,_\nw: Word of the Fa-ther,\n[V:A] D2 (E/F/) G | (G \"D7/A\"F) G2 |\n[V:T] B,2 C D | C2 D2 |\n[V:B] B,2 A, G, | A,2 G,2 |\n%\n[V:S] \"D/F#\"A \"G\"B \"Em\"G \"Am/C\"A | \"D\"(F3/2 E/) D\nw: Born the King of an-_gels;\nw: Glo-ry in the high-_est;\nw: Now in flesh ap-pear-_ing;\n[V:A] D D E E | D2 D\n[V:T] A, G, B, C | (A,3/2 G,/) F,\n[V:B] F, G, E, C, | D,2 D,\n%\n[V:S] \"G/B\"G | G \"D/A\"F \"G/B\"G \"D7/C\"A | \"G/B\"G2 D\nw: O come, let us a-dore Him,\n[V:A] D | D4 | D3\n[V:T] B, | B, A, B, C | B,3\n[V:B] B, | B, A, B, C | B,3\n%\n[V:S] \"G\"B | B \"D/F#\"A \"G\"B \"D7/A\"c | \"G\"B2 \"D/F#\"A\nw: O come, let us a-dore Him,\n[V:A] D | D D D D | D2 D\n[V:T] G, | G, F, G, A, | G,2 F,\n[V:B] G, | G, F, G, A, | G,2 F,\n%\n[V:S] \"G\"B | \"D7/A\"c \"G\"B \"D/F#\"A \"A7/E\"G | \"D\"F2 \"G/B\"G\nw: O come, let us a-dore Him,\n[V:A] G | F G D (D/^C/) | D2 D\n[V:T] D | D D A, A, | A,2 G,2\n[V:B] G, | A, G, F, E, | D, \"D7/C\"C, B,,\n%\n[V:S] \"C\"(c | \"G/D\"B2) \"D\"(A3/2 \"G\"G/) | G3 |]\nw: Christ_ the_ Lord.\n[V:A] E | D2- D3/2 B,/ | B,3 |]\n[V:T] | G,2 (F,3/2 G,/) | G,3 |]\n[V:B] C, | D,2 (D,3/2 G,,/) | G,,3 |]\n"],["hark-the-herald","X:4\nT:Hark! The Herald Angels Sing\nC:Words: Charles Wesley, 1739, alt.\nC:Tune: Mendelssohn, 1840\nC:Setting: William H. Cummings, 1857\nM:4/4\nL:1/4\nQ:1/4=100\nK:F\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%\n[V:S] \"F\"C F F3/2 \"C\"E/ | \"F/A\"F \"F\"A \"F/C\"(A \"C\"G) |\nw: Hark! the her-ald an-gels sing,_\nw: Christ, by high-est heav'n a-dored;_\nw: Hail the heav'n‑ born Prince of Peace!_\n[V:A] C C C3/2 C/ | C F (F E) |\n[V:T] A, A, A,3/2 G,/ | F, C C2 |\n[V:B] F, F, F, C, | A,, F,, C,2 |\n%\n[V:S] \"F/A\"c \"Am\"c \"Bb\"c3/2 B/ | \"F/C\"A \"C\"G \"F\"A2 |\nw: “Glo-ry to the new-born King;\nw: Christ, the ev-er-last-ing Lord;\nw: Hail the Sun of Right-eous-ness!\n[V:A] F E D \"Gm/Bb\"G | F E F2 |\n[V:T] C C D D | C C C2 |\n[V:B] A,, A,, B,, B,, | C, C, F,2 |\n%\n[V:S] \"F\"C F F3/2 \"C\"E/ | \"Dm\"F \"F/C\"A \"G7/B\"(A G) |\nw: Peace on earth, and mer-cy mild,_\nw: Late in time be-hold Him come,_\nw: Light and life to all He brings,_\n[V:A] C C C3/2 C/ | A, F F2 |\n[V:T] A, A, A,3/2 G,/ | F, C D2 |\n[V:B] F, F, F, C, | D, C, (=B,,3/2 G,,/) |\n%\n[V:S] \"Am\"c \"G/B\"G \"C\"G3/2 E/ | \"Fmaj7\"E \"G7\"D \"C\"C2 |\nw: God and sin-ners rec-on-ciled!”\nw: Off-spring of the Vir-gin's womb.\nw: Ris'n with heal-ing in His wings.\n[V:A] E D E3/2 C/ | C =B, C2 |\n[V:T] C D C3/2 G,/ | A, F, E,2 |\n[V:B] A,, =B,, C, E, | F, G,, C,2 |\n%\n[V:S] \"C\"c c c \"F/A\"F | \"C7/E\"B \"F\"A \"F/C\"(A \"C\"G) |\nw: Joy-ful, all ye na-tions, rise,_\nw: Veiled in flesh the God-head see;_\nw: Mild He lays His glo-ry by,_\n[V:A] C C C F | G F (F E) |\n[V:T] C C C C | C C C2 |\n[V:B] C C C A, | E, F, C,2 |\n%\n[V:S] \"C\"c c c \"F/A\"F | \"C7/E\"B \"F\"A \"F/C\"(A \"C\"G) |\nw: Join the tri-umph of the skies;_\nw: Hail th'in-car-nate De-i-ty,_\nw: Born that man no more may die,_\n[V:A] C C C F | G F (F E) |\n[V:T] C C C C | C C C2 |\n[V:B] C C C A, | E, F, C,2 |\n%\n[V:S] \"Bb\"d d d c | \"Gm/Bb\"B \"D\"A \"Gm\"B2 |\nw: With th'an-gel-ic host pro-claim,\nw: Pleased as man with men to dwell,\nw: Born to raise the sons of earth,\n[V:A] B B B A | G ^F G2 |\n[V:T] D D D D | D D D2 |\n[V:B] B,, B,, B,, B,, | B,, D, G,2 |\n%\n[V:S] \"C7/Bb\"G (A/B/) \"F/A\"c3/2 \"F\"F/ | \"F/C\"F \"C\"G \"F\"A2 |\nw: “Christ is_ born in Beth-le-hem!”\nw: Je-sus,_ our Em-man-u-el.\nw: Born to_ give them sec-ond birth.\n[V:A] E E F3/2 C/ | C E F2 |\n[V:T] C C C3/2 A,/ | A, C C2 |\n[V:B] B, B, A, F, | C, C, F,2 |\n%\n[V:S] \"Bb\"d3/2 d/ d \"F/A\"c | \"Gm\"B \"D/F#\"A \"Gm\"B2 |\nw: Hark! the her-ald an-gels sing,\n[V:A] B B B A | G ^F G2 |\n[V:T] D D D C | B, A, B,2 |\n[V:B] B, B, B, A, | G, ^F, (G, \"Gm7/F\"=F,) |\n%\n[V:S] \"C/E\"G \"C7/Bb\"(A/B/) \"F/A\"c3/2 \"F\"F/ | \"F/C\"F \"C7\"G \"F\"F2 |]\nw: “Glo-ry_ to the new-born King!”\n[V:A] C E F3/2 F/ | C C C2 |]\n[V:T] C C C3/2 A,/ | A, B, A,2 |]\n[V:B] E, B, A, F, | C, C, F,2 |]\n"]];</script>
+<script>window.SONGS = [["joy-to-the-world","X:1\nT:Joy to the World\nC:Words: Isaac Watts, 1719\nC:Tune: Antioch, from Handel\nC:Setting: Lowell Mason, 1836\nM:2/4\nL:1/4\nQ:1/4=80\nK:D\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy D | D | D A | D | G | A | D |\n%%easy D | D | D | D | D | D |\n%%easy A | A | D | D | D A | D\n%\n[V:S] \"D\"d c3/4B// | A3/2 \"Em/G\"G/ | \"D/A\"F \"A7\"E | \"D\"D3/2\nw: Joy to the world! the Lord is come;\nw: Joy to the earth! the Sav-ior reigns;\nw: No more let sins and sor-rows grow,\nw: He rules the world with truth and grace,\n[V:A] F A3/4G// | F3/2 E/ | D C | D3/2\n[V:T] D D3/4D// | D3/2 B,/ | A,3/2 G,/ | F,3/2\n[V:B] D, D,3/4D,// | D,3/2 G,,/ | A,, A,, | D,3/2\n%\n[V:S] \"D/F#\"A/ | \"G\"B3/2 B/ | \"A\"c3/2 c/ | \"D\"d3/2\nw: Let earth re-ceive her King;\nw: Let men their songs em-ploy;\nw: Nor thorns in-fest the ground;\nw: And makes the na-tions prove\n[V:A] D/ | G3/2 G/ | E3/2 E/ | F3/2\n[V:T] D/ | D3/2 D/ | A,3/2 A,/ | A,3/2\n[V:B] F,/ | G,3/2 G,/ | A,3/2 A,/ | D,3/2\n%\n[V:S] d/ | (d/c/) (B/A/) | (A3/4G//F/) d/ | (d/c/) (B/A/) | (A3/4G//F/)\nw: Let ev-_'ry_ heart__ pre-pare_ Him_ room,__\nw: While fields_ and_ floods,__ rocks, hills,_ and_ plains__\nw: He comes_ to_ make__ His bless-_ings_ flow__\nw: The glo-_ries_ of__ His right-_eous-_ness,__\n[V:A] F/ | (F/A/) (G/F/) | (F3/4E//D/) F/ | (F/A/) (G/F/) | (F3/4E//D/)\n[V:T] A,/ | A, D | D3/2 A,/ | A, D | D3/2\n[V:B] D,/ | D, D, | D,3/2 D,/ | D, D, | D,3/2\n%\n[V:S] F/ | F/F/F/(F//G//) | A3/2 (G//F//) | \"A\"E/E/E/(E//F//) | \"A7\"G3/2\nw: And heav'n and na-ture_ sing, And_ heav'n and na-ture_ sing,\nw: Re-peat the sound-ing_ joy, Re-_peat the sound-ing_ joy,\nw: Far as the curse is_ found, Far_ as the curse is_ found,\nw: And won-ders of His_ love, And_ won-ders of His_ love,\n[V:A] D/ | D/D/D/(D//E//) | F3/2 (E//D//) | C/C/C/(C//D//) | E3/2\n[V:T] z/ | z3/2 A,/ | A,/A,/A,/A,/ | A,2 | A,3/2\n[V:B] z/ | z3/2 D,/ | D,/D,/D,/D,/ | A,3/2 A,,/ | A,,/A,,/A,,/\n%\n[V:S] (F//E//) | \"D\"(D/d) \"G/D\"B/ | \"D\"(A3/4G//F/) \"Em/G\"G/ | \"D/A\"F \"A7\"E | \"D\"D2 |]\nw: And_ heav'n,_ and heav'n__ and na-ture sing.\nw: Re-_peat,_ re-peat__ the sound-ing joy.\nw: Far_ as,_ far as__ the curse is found.\nw: And_ won-_ders, won-__ders of His love.\n[V:A] (D//C//) | (D/F) G/ | (F3/4E//D/) E/ | D C | D2 |]\n[V:T] (A,//G,//) | (F,/A,) D/ | D3/2 B,/ | A, (A,/G,/) | F,2 |]\n[V:B] A,,/ | D,3/2 D,/ | D,3/2 G,,/ | A,, A,, | D,2 |]\n"],["silent-night","X:2\nT:Silent Night\nC:Words: Joseph Mohr, 1816; tr. John F. Young, 1859\nC:Tune: Stille Nacht, Franz Gruber, 1818\nC:Setting: Concordia Kinderchöre, 1908\nM:6/8\nL:1/4\nQ:3/8=46\nK:Bb\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy Bb | Bb | F | Bb | Eb | Bb | Eb | Bb |\n%%easy F | Bb | Bb F | Bb\n%\n[V:S] \"Bb\"(F3/4G//)F/ D3/2 | (F3/4G//)F/ D3/2 |\nw: Si-_lent night, ho-_ly night,\nw: Si-_lent night, ho-_ly night,\nw: Si-_lent night, ho-_ly night,\n[V:A] (D3/4E//)D/ B,3/2 | (D3/4E//)D/ B,3/2 |\n[V:T] F, F,/ F,3/2 | F, F,/ F,3/2 |\n[V:B] B,, B,,/ B,,3/2 | B,, B,,/ B,,3/2 |\n%\n[V:S] \"F7\"c c/ A3/2 | \"Bb\"B B/ F3/2 |\nw: All is calm, all is bright\nw: Shep-herds quake at the sight;\nw: Son of God, love's pure light\n[V:A] E E/ E3/2 | D D/ D3/2 |\n[V:T] A, A,/ C3/2 | B, B,/ B,3/2 |\n[V:B] F, F,/ F,3/2 | B,, B,,/ B,,3/2 |\n%\n[V:S] \"Eb\"G G/ (B3/4A//)G/ | \"Bb\"F3/4G//F/ D3/2 |\nw: Round yon vir-_gin moth-er and Child.\nw: Glo-ries stream_ from heav-en a-far,\nw: Ra-diant beams_ from Thy ho-ly face\n[V:A] E E/ (G3/4F//)E/ | D3/4E//D/ B,3/2 |\n[V:T] B, B,/ B, B,/ | B,3/4B,//B,/ B,3/2 |\n[V:B] E, E,/ E, E,/ | B,,3/4B,,//B,,/ B,,3/2 |\n%\n[V:S] \"Eb\"G G/ B3/4A//G/ | \"Bb\"F3/4G//F/ D3/2 |\nw: Ho-ly In-fant, so ten-der and mild,\nw: Heav'n-ly hosts_ sing Al-le-lu-ia;\nw: With the dawn_ of re-deem-ing grace,\n[V:A] E E/ G3/4F//E/ | D3/4E//D/ B,3/2 |\n[V:T] B, B,/ B,3/4B,//B,/ | B,3/4B,//B,/ B,3/2 |\n[V:B] E, E,/ E,3/4E,//E,/ | B,,3/4B,,//B,,/ B,,3/2 |\n%\n[V:S] \"F7\"c c/ e3/4c//A/ | \"Bb\"(B3/2 d3/2) |\nw: Sleep in heav-en-ly peace,_\nw: Christ the Sav-ior is born,_\nw: Je-sus, Lord, at Thy birth,_\n[V:A] F F/ F3/4F//F/ | F3 |\n[V:T] A, A,/ A,3/4A,//E/ | (D3/2 B,3/2) |\n[V:B] F, F,/ F,3/4F,//F,/ | B,3 |\n%\n[V:S] \"Bb/D\"(B/F/)D/ \"F7\"F3/4E//C/ | \"Bb\"B,3 |]\nw: Sleep_ in heav-en-ly peace.\nw: Christ_ the Sav-ior is born!\nw: Je-_sus, Lord, at Thy birth.\n[V:A] B, B,/ A,3/4A,//A,/ | B,3 |]\n[V:T] F, F,/ F,3/4F,//E,/ | D,3 |]\n[V:B] D, B,,/ F,,3/4F,,//F,,/ | B,,3 |]\n"],["o-come-all-ye-faithful","X:3\nT:O Come, All Ye Faithful\nC:Words: Latin, 18th c.; tr. Frederick Oakeley, 1841\nC:Tune: Adeste Fideles, John F. Wade, c. 1743\nC:Setting: A Hymnal (Episcopal), 1916\nM:4/4\nL:1/4\nQ:1/4=100\nK:G\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy z | G | D | G | G | Em D | D | D A | D |\n%%easy G | D G | D Em | D . . G |\n%%easy G | G | G | G | C D | D C | G D | G\n%\n[V:S] \"G\"G | G2 D G | \"D/F#\"A2 D2 |\nw: O come, all ye faith-ful,\nw: Sing, choirs_ of an-gels,\nw: Yea, Lord,_ we greet Thee,\n[V:A] D | D2 D D | D2 D2 |\n[V:T] B, | B,2 B, B, | A,2 A,2 |\n[V:B] G, | G,2 B, G, | F,2 F,2 |\n%\n[V:S] \"G\"B \"D/F#\"A \"G\"B \"C\"c | \"G/D\"B2 \"D\"A\nw: Joy-ful and tri-um-phant,\nw: Sing in ex-ul-ta-tion,\nw: Born this hap-py morn-ing;\n[V:A] D D D E | D2 D\n[V:T] G, A, G, G, | G,2 F,\n[V:B] G, F, G, C, | D,2 D,\n%\n[V:S] \"Em\"G | G2 \"D\"F \"A\"E | \"D\"(F \"G/B\"G) \"D/F#\"A \"Em7/G\"B | \"D/A\"F2 \"A7\"(E3/2 D/) | \"D\"D3 z |\nw: O come ye, O come_ ye to Beth-le-_hem;\nw: O sing, all ye cit-i-zens of heav'n a-_bove:\nw: Je-_sus, to Thee_ be_ glo-ry_ giv'n;\n[V:A] B, | (B, ^C) D ^C | D D D D | D2 (^C3/2 D/) | D3 z |\n[V:T] G, | G,2 A, A, | A, G, F, E, | A,2 (G,3/2 F,/) | F,3 z |\n[V:B] E, | E,2 D, A,, | D, B,, F,, G,, | A,,2 (A,,3/2 D,/) | D,3 z |\n%\n[V:S] \"G/B\"d2 \"Am\"c \"G\"B | \"Am7\"c2 \"G\"B2 |\nw: Come and be-hold Him,\nw: Glo-ry to God,_\nw: Word of the Fa-ther,\n[V:A] D2 (E/F/) G | (G \"D7/A\"F) G2 |\n[V:T] B,2 C D | C2 D2 |\n[V:B] B,2 A, G, | A,2 G,2 |\n%\n[V:S] \"D/F#\"A \"G\"B \"Em\"G \"Am/C\"A | \"D\"(F3/2 E/) D\nw: Born the King of an-_gels;\nw: Glo-ry in the high-_est;\nw: Now in flesh ap-pear-_ing;\n[V:A] D D E E | D2 D\n[V:T] A, G, B, C | (A,3/2 G,/) F,\n[V:B] F, G, E, C, | D,2 D,\n%\n[V:S] \"G/B\"G | G \"D/A\"F \"G/B\"G \"D7/C\"A | \"G/B\"G2 D\nw: O come, let us a-dore Him,\n[V:A] D | D4 | D3\n[V:T] B, | B, A, B, C | B,3\n[V:B] B, | B, A, B, C | B,3\n%\n[V:S] \"G\"B | B \"D/F#\"A \"G\"B \"D7/A\"c | \"G\"B2 \"D/F#\"A\nw: O come, let us a-dore Him,\n[V:A] D | D D D D | D2 D\n[V:T] G, | G, F, G, A, | G,2 F,\n[V:B] G, | G, F, G, A, | G,2 F,\n%\n[V:S] \"G\"B | \"D7/A\"c \"G\"B \"D/F#\"A \"A7/E\"G | \"D\"F2 \"G/B\"G\nw: O come, let us a-dore Him,\n[V:A] G | F G D (D/^C/) | D2 D\n[V:T] D | D D A, A, | A,2 G,2\n[V:B] G, | A, G, F, E, | D, \"D7/C\"C, B,,\n%\n[V:S] \"C\"(c | \"G/D\"B2) \"D\"(A3/2 \"G\"G/) | G3 |]\nw: Christ_ the_ Lord.\n[V:A] E | D2- D3/2 B,/ | B,3 |]\n[V:T] | G,2 (F,3/2 G,/) | G,3 |]\n[V:B] C, | D,2 (D,3/2 G,,/) | G,,3 |]\n"],["hark-the-herald","X:4\nT:Hark! The Herald Angels Sing\nC:Words: Charles Wesley, 1739, alt.\nC:Tune: Mendelssohn, 1840\nC:Setting: William H. Cummings, 1857\nM:4/4\nL:1/4\nQ:1/4=100\nK:F\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy F | F C | F | C F | F | Dm G | C | G C |\n%%easy F | C | F | C | Bb | Gm | C F | F |\n%%easy Bb | Gm | C F | F C F .\n%\n[V:S] \"F\"C F F3/2 \"C\"E/ | \"F/A\"F \"F\"A \"F/C\"(A \"C\"G) |\nw: Hark! the her-ald an-gels sing,_\nw: Christ, by high-est heav'n a-dored;_\nw: Hail the heav'n‑ born Prince of Peace!_\n[V:A] C C C3/2 C/ | C F (F E) |\n[V:T] A, A, A,3/2 G,/ | F, C C2 |\n[V:B] F, F, F, C, | A,, F,, C,2 |\n%\n[V:S] \"F/A\"c \"Am\"c \"Bb\"c3/2 B/ | \"F/C\"A \"C\"G \"F\"A2 |\nw: “Glo-ry to the new-born King;\nw: Christ, the ev-er-last-ing Lord;\nw: Hail the Sun of Right-eous-ness!\n[V:A] F E D \"Gm/Bb\"G | F E F2 |\n[V:T] C C D D | C C C2 |\n[V:B] A,, A,, B,, B,, | C, C, F,2 |\n%\n[V:S] \"F\"C F F3/2 \"C\"E/ | \"Dm\"F \"F/C\"A \"G7/B\"(A G) |\nw: Peace on earth, and mer-cy mild,_\nw: Late in time be-hold Him come,_\nw: Light and life to all He brings,_\n[V:A] C C C3/2 C/ | A, F F2 |\n[V:T] A, A, A,3/2 G,/ | F, C D2 |\n[V:B] F, F, F, C, | D, C, (=B,,3/2 G,,/) |\n%\n[V:S] \"Am\"c \"G/B\"G \"C\"G3/2 E/ | \"Fmaj7\"E \"G7\"D \"C\"C2 |\nw: God and sin-ners rec-on-ciled!”\nw: Off-spring of the Vir-gin's womb.\nw: Ris'n with heal-ing in His wings.\n[V:A] E D E3/2 C/ | C =B, C2 |\n[V:T] C D C3/2 G,/ | A, F, E,2 |\n[V:B] A,, =B,, C, E, | F, G,, C,2 |\n%\n[V:S] \"C\"c c c \"F/A\"F | \"C7/E\"B \"F\"A \"F/C\"(A \"C\"G) |\nw: Joy-ful, all ye na-tions, rise,_\nw: Veiled in flesh the God-head see;_\nw: Mild He lays His glo-ry by,_\n[V:A] C C C F | G F (F E) |\n[V:T] C C C C | C C C2 |\n[V:B] C C C A, | E, F, C,2 |\n%\n[V:S] \"C\"c c c \"F/A\"F | \"C7/E\"B \"F\"A \"F/C\"(A \"C\"G) |\nw: Join the tri-umph of the skies;_\nw: Hail th'in-car-nate De-i-ty,_\nw: Born that man no more may die,_\n[V:A] C C C F | G F (F E) |\n[V:T] C C C C | C C C2 |\n[V:B] C C C A, | E, F, C,2 |\n%\n[V:S] \"Bb\"d d d c | \"Gm/Bb\"B \"D\"A \"Gm\"B2 |\nw: With th'an-gel-ic host pro-claim,\nw: Pleased as man with men to dwell,\nw: Born to raise the sons of earth,\n[V:A] B B B A | G ^F G2 |\n[V:T] D D D D | D D D2 |\n[V:B] B,, B,, B,, B,, | B,, D, G,2 |\n%\n[V:S] \"C7/Bb\"G (A/B/) \"F/A\"c3/2 \"F\"F/ | \"F/C\"F \"C\"G \"F\"A2 |\nw: “Christ is_ born in Beth-le-hem!”\nw: Je-sus,_ our Em-man-u-el.\nw: Born to_ give them sec-ond birth.\n[V:A] E E F3/2 C/ | C E F2 |\n[V:T] C C C3/2 A,/ | A, C C2 |\n[V:B] B, B, A, F, | C, C, F,2 |\n%\n[V:S] \"Bb\"d3/2 d/ d \"F/A\"c | \"Gm\"B \"D/F#\"A \"Gm\"B2 |\nw: Hark! the her-ald an-gels sing,\n[V:A] B B B A | G ^F G2 |\n[V:T] D D D C | B, A, B,2 |\n[V:B] B, B, B, A, | G, ^F, (G, \"Gm7/F\"=F,) |\n%\n[V:S] \"C/E\"G \"C7/Bb\"(A/B/) \"F/A\"c3/2 \"F\"F/ | \"F/C\"F \"C7\"G \"F\"F2 |]\nw: “Glo-ry_ to the new-born King!”\n[V:A] C E F3/2 F/ | C C C2 |]\n[V:T] C C C3/2 A,/ | A, B, A,2 |]\n[V:B] E, B, A, F, | C, C, F,2 |]\n"]];</script>
 <script>// Reads the songs: a small, strict reader for the part of ABC notation (abcnotation.com, v2.1) the songs use.
 // One file is one song: a header, then the music a phrase at a time, each phrase as one line for each voice
 //   [V:S] "D"d2 c>B | A3 "Em/G"G | ...
 // with the words under the soprano's line, one w: line for each verse (a single w: line is sung in every verse).
 // A new soprano line starts a new phrase; the page prefers to end its systems there, and the words view breaks there.
 // Read: notes, rests (z), ^ _ = accidentals, octaves (, and '), lengths (2, 3/2, /), dotted pairs (> and <), ties (-),
-// chord symbols in quotes, bar lines. Slurs in ( ) are for other programs: the page draws its own from the words.
+// chord symbols in quotes, bar lines. %%easy lines hold the easy view's chords, bar by bar: the chords in a bar share
+// it equally, a dot holds the one before for another share, and z is a rest. Slurs in ( ) are for other programs: the page draws its own from the words.
 (function (root) {
 'use strict';
 const Q = 48;                                   // ticks in a quarter note
@@ -214,7 +216,10 @@ function parse(text, id) {
   const song = { id, title: '', credits: [], meter: [4, 4], key: 'C', bpm: 100, beat: Q, voices: {}, chords: [], phrases: [], verses: [], bars: [] };
   let unit = Q / 2, alters = keyAlters('C'), state = {}, last = null;
   const fail = (n, why) => { throw new Error(`${id}.abc:${n + 1}: ${why}`); };
+  const easy = [];
   text.split(/\r?\n/).forEach((raw, n) => {
+    const ez = /^%%easy\s+(.*?)\s*\|?\s*$/.exec(raw);
+    if (ez) return void easy.push(...ez[1].split('|').map(b => b.trim().split(/\s+/)));
     const line = raw.replace(/(^|\s)%.*$/, '').trim();
     if (!line) return;
     const head = /^([A-Za-z]):\s*(.*)$/.exec(line);
@@ -280,6 +285,16 @@ function parse(text, id) {
     const want = i === 0 && song.pickup ? song.pickup : i === song.bars.length - 1 && song.pickup ? full - song.pickup : full;
     if (b.t1 - b.t0 !== want) throw new Error(`${id}.abc: bar ${b.n} is ${(b.t1 - b.t0) / Q} beats long, not ${want / Q}`);
   });
+  if (easy.length && easy.length !== song.bars.length) throw new Error(`${id}.abc: easy chords for ${easy.length} bars, not ${song.bars.length}`);
+  song.easy = song.bars.flatMap((b, i) => {
+    const toks = easy[i] || ['z'], share = (b.t1 - b.t0) / toks.length, out = [];
+    toks.forEach((text, k) => {
+      if (text === '.' && k) return void (out.at(-1).dur += share);
+      if (!/^([A-G][#b]?m?|z)$/.test(text)) throw new Error(`${id}.abc: can't read the easy chord ${text} in bar ${b.n}`);
+      out.push({ t: b.t0 + k * share, dur: share, text });
+    });
+    return out;
+  });
   // words: one syllable (or a hold, _) for each soprano note
   const count = Math.max(...song.phrases.map(p => p.words.length));
   for (let i = 0; i < count; i++) song.verses.push([]);
@@ -328,10 +343,26 @@ function moveName(name, sh) {                    // a chord symbol: its root and
     return LET[to] + ACC[((want - NAT[to]) % 12 + 18) % 12 - 6];
   });
 }
+// The easy view's left hand, in a key: each chord as its root, third and fifth, stacked in that order from F2 to E3 up,
+// which is one shape to learn. Where the tune comes down to meet it, the top note goes under the others instead.
+function leftHand(song, sh) {
+  const tune = song.voices.S.filter(n => !n.rest);
+  return song.easy.map(c => {
+    if (c.text === 'z') return { ...c, notes: [] };
+    const [, l, a, m] = /^([A-G])([#b]?)(m?)$/.exec(c.text), li = LET.indexOf(l);
+    const note = move({ step: 21 + li, midi: 48 + NAT[li] + (a === '#' ? 1 : a === 'b' ? -1 : 0) }, sh);
+    while (note.midi > 52) { note.midi -= 12; note.step -= 7; } while (note.midi < 41) { note.midi += 12; note.step += 7; }
+    const notes = [[0, 0], [2, m ? 3 : 4], [4, 7]].map(([s, h]) => ({ step: note.step + s, midi: note.midi + h, alter: 0 }));
+    const low = Math.min(...tune.filter(n => n.t < c.t + c.dur && n.t + n.dur > c.t).map(n => n.midi + sh.semis));
+    while (notes.at(-1).midi >= low) { const n = notes.pop(); notes.unshift({ ...n, step: n.step - 7, midi: n.midi - 12 }); }
+    for (const n of notes) n.alter = n.midi - (12 * (Math.floor(n.step / 7) + 1) + NAT[n.step % 7]);
+    return { ...c, text: moveName(c.text, sh), notes };
+  });
+}
 const spoken = k => k.replace('b', '♭').replace('#', '♯');
 const pitchName = n => LET[n.step % 7] + ACC[n.alter] + Math.floor(n.step / 7);
 
-root.ABC = { Q, parse, shift, move, moveName, keyAlters, FIFTHS, ORDER, KEYS, NAT, LET, pc, spoken, pitchName };
+root.ABC = { Q, parse, shift, move, moveName, leftHand, keyAlters, FIFTHS, ORDER, KEYS, NAT, LET, pc, spoken, pitchName };
 })(typeof window !== 'undefined' ? window : globalThis);
 </script>
 <script>// Made by tools/fonts.py from Bravura (Steinberg, SIL Open Font License, fonts/OFL-Bravura.txt).
@@ -401,18 +432,24 @@ const natural = d => 3.3 * Math.pow(d / Q, .52);   // the space a length likes t
 
 // ---- one song in one key and one view, before any line breaks ----
 function prepare(song, o) {
-  const sh = ABC.shift(song.key, o.semis || 0), sig = ABC.keyAlters(sh.key), piano = o.view !== 'lead';
-  const voices = piano ? ['S', 'A', 'T', 'B'] : ['S'], staffOf = v => v === 'S' || v === 'A' ? 'treble' : 'bass';
+  const sh = ABC.shift(song.key, o.semis || 0), sig = ABC.keyAlters(sh.key);
+  // grand: two staves. pair: two voices on each. The easy view is the tune on one and a chord at a time on the other.
+  const grand = o.view !== 'lead', pair = o.view === 'piano', hand = o.view === 'easy' ? ABC.leftHand(song, sh) : [];
+  const voices = pair ? ['S', 'A', 'T', 'B'] : ['S'], staffOf = v => v === 'S' || v === 'A' ? 'treble' : 'bass';
   const unitBeat = song.meter[1] === 8 ? Q * 1.5 : Q, notes = [];
   for (const v of voices) for (const n of song.voices[v]) notes.push({ ...ABC.move(n, sh), v, staff: staffOf(v), ...shape(n.dur) });
+  for (const c of hand) for (const n of c.notes.length ? c.notes : [{ rest: true }]) notes.push({ ...n, v: 'L', t: c.t, dur: c.dur, staff: 'bass', ...shape(c.dur) });
   // rests that both voices of a staff share are drawn once
   for (const n of notes) if (n.rest && (n.v === 'A' || n.v === 'B') && notes.some(m => m.rest && m.v === (n.v === 'A' ? 'S' : 'T') && m.t === n.t && m.dur === n.dur)) n.hide = true;
   const list = notes.filter(n => !n.hide);
   for (const n of list) {
     if (n.rest) { n.y = 2; n.top = .5; n.bot = 3.5; continue; }
     n.y = yOf(n.step, n.staff);
-    n.up = piano ? n.v === 'S' || n.v === 'T' : n.y >= 2;
+    n.up = pair ? n.v === 'S' || n.v === 'T' : n.y >= 2;
   }
+  // a chord has one stem: it points away from the note furthest from the middle line
+  const stacks = hand.map(c => list.filter(n => n.v === 'L' && !n.rest && n.t === c.t)).filter(l => l.length);
+  for (const l of stacks) { const up = Math.min(...l.map(n => n.y)) + Math.max(...l.map(n => n.y)) >= 4; for (const n of l) n.up = up; }
   // accidentals: bar by bar on each staff, the two voices together
   for (const b of song.bars) for (const staff of ['treble', 'bass']) {
     const seen = {};
@@ -423,13 +460,14 @@ function prepare(song, o) {
     }
   }
   // columns: everything that starts together (a chord can change under a held tune, and needs a place of its own)
-  const cols = [], named = o.chords === false ? [] : song.chords.map(c => c.t);
+  const cols = [], names = hand.length ? hand.filter((c, i) => c.notes.length && c.text !== hand[i - 1]?.text) : song.chords.map(c => ({ t: c.t, text: ABC.moveName(c.text, sh) }));
+  const chords = o.chords === false ? [] : names.map(({ t, text }) => ({ t, text })), named = chords.map(c => c.t);
   for (const t of [...new Set([...list.map(n => n.t), ...named])].sort((a, b) => a - b)) {
     const c = { t, notes: list.filter(n => n.t === t), l: 0, r: 0 }; if (c.notes.length) c.r = HEAD;
     for (const n of c.notes) { n.col = c; n.dx = 0; }
     for (const staff of ['treble', 'bass']) {
       const [a, b] = c.notes.filter(n => n.staff === staff && !n.rest);
-      if (a && b) {
+      if (a && b && a.v !== b.v) {
         const gap = b.y - a.y;                   // in spaces: 0 the same note, .5 neighbours
         const same = gap === 0 && (a.n >= 4) === (b.n >= 4) && a.dots === b.dots;
         if (gap <= .5 && !same) b.dx = HEAD - STEM * (gap === .5 ? 1 : 0) + (gap === 0 ? .15 : 0);
@@ -456,7 +494,7 @@ function prepare(song, o) {
   const beams = [];
   for (const v of voices) {
     let run = [];
-    const close = () => { if (run.length > 1) { const b = { notes: run, up: run[0].up }; if (!piano) b.up = run.reduce((s, n) => s + n.y, 0) / run.length >= 2; for (const n of run) { n.beam = b; n.up = b.up; } beams.push(b); } run = []; };
+    const close = () => { if (run.length > 1) { const b = { notes: run, up: run[0].up }; if (!pair) b.up = run.reduce((s, n) => s + n.y, 0) / run.length >= 2; for (const n of run) { n.beam = b; n.up = b.up; } beams.push(b); } run = []; };
     for (const n of list.filter(n => n.v === v)) {
       const beat = Math.floor((n.t - song.pickup) / unitBeat);
       if (n.rest || n.n < 8) { close(); continue; }
@@ -467,22 +505,22 @@ function prepare(song, o) {
   }
   for (const n of list) if (!n.rest) {
     // two voices share a staff, so stems are short, and shorter still when they point away from it
-    const len = piano ? ((n.up ? n.y <= .5 : n.y >= 3.5) ? 2.5 : 3) : 3.5;
-    n.tip = n.n === 1 ? n.y : n.up ? Math.min(n.y - len, piano ? 9 : 2) : Math.max(n.y + len, piano ? -9 : 2);
+    const len = pair ? ((n.up ? n.y <= .5 : n.y >= 3.5) ? 2.5 : 3) : 3.5;
+    n.tip = n.n === 1 ? n.y : n.up ? Math.min(n.y - len, pair ? 9 : 2) : Math.max(n.y + len, pair ? -9 : 2);
     if (n.n === 16 && !n.beam) n.tip += n.up ? -.6 : .6;
     n.top = Math.min(n.y - .5, n.up ? n.tip : n.y); n.bot = Math.max(n.y + .5, n.up ? n.y : n.tip);
     if (n.acc) n.top = Math.min(n.top, n.y - GL[n.acc].box[3]);
   }
+  for (const l of stacks) if (l[0].n > 1) { const tip = l[0].up ? Math.min(...l.map(n => n.tip)) : Math.max(...l.map(n => n.tip)); for (const n of l) { n.tip = tip; n.top = Math.min(n.top, tip); n.bot = Math.max(n.bot, tip); } }
   // words: one lane for each verse shown; a refrain (the same words in every verse) is written once
   const lanes = (o.verses || []).map((vi, k) => ({ vi, words: song.verses[vi].filter(y => !(k > 0 && song.phrases[y.phrase].refrain)) }));
-  const chords = o.chords === false ? [] : song.chords.map(c => ({ t: c.t, text: ABC.moveName(c.text, sh) }));
   // slurs: where every verse shown holds a syllable over several notes
   const slurs = [];
   if (lanes.length) for (const y of lanes[0].words) if (y.notes.length > 1 && lanes.every(l => l.words.some(z => z.t === y.t && z.end === y.end) || song.phrases[y.phrase].refrain)) {
     const ns = y.notes.map(n => list.find(m => m.v === 'S' && m.t === n.t));
     slurs.push({ notes: ns });
   }
-  return { song, sh, sig, piano, list, cols, at, beams, lanes, chords, slurs };
+  return { song, sh, sig, grand, pair, list, cols, at, beams, lanes, chords, slurs };
 }
 
 // ---- how far apart the columns are ----
@@ -530,8 +568,11 @@ function heights(P, i, j, T, o) {
   const ext = staff => inside.filter(n => n.staff === staff).reduce((e, n) => [Math.min(e[0], n.top), Math.max(e[1], n.bot)], [0, 4]);
   const tr = ext('treble'), H = {};
   if (P.slurs.some(s => s.notes[0].t >= t0 && s.notes[0].t < t1)) tr[0] = Math.min(tr[0], ...P.slurs.filter(s => s.notes[0].t >= t0 && s.notes[0].t < t1).map(s => Math.min(...s.notes.map(n => n.up ? n.top : n.y - .5)) - 1));
-  // in the tune view a slur hangs under notes whose stems go up, and the words go under it
-  if (!P.piano) for (const { notes } of P.slurs) if (notes[0].t >= t0 && notes[0].t < t1 && notes.every(n => n.up)) tr[1] = Math.max(tr[1], Math.max(...notes.map(n => n.y)) + SLUR_UNDER + 1);
+  // where the tune has a staff to itself, a slur hangs under notes whose stems go up, and the words go under it
+  if (!P.pair) for (const { notes } of P.slurs) if (notes[0].t >= t0 && notes[0].t < t1 && notes.every(n => n.up)) tr[1] = Math.max(tr[1], Math.max(...notes.map(n => n.y)) + SLUR_UNDER + 1);
+  // the treble clef's tail hangs under the staff: words or verse numbers that reach back to it go below it
+  const firsts = T.lanes.map(l => [...l.values()].find(y => y.t >= t0 && y.t < t1)).filter(Boolean);
+  if (T.no && firsts.length > 1 || firsts.some(y => prefix(P, i === 0) + .3 + y.off < .45 + GL.gClef.w)) tr[1] = Math.max(tr[1], STAFF.treble.clefY - GL.gClef.box[1] - .4);
   H.chord = P.chords.length ? Math.min(tr[0], -.6) - .55 : null;         // the chord names' line
   H.top = H.chord === null ? Math.min(tr[0], -1.5) - .1 : H.chord - T.chd * .74;
   let y = Math.max(tr[1], 4.4) + .35;
@@ -539,7 +580,7 @@ function heights(P, i, j, T, o) {
   // a system that is all refrain has one line of words, however many verses are shown
   const rows = P.lanes.findLastIndex(L => L.words.some(w => w.t >= t0 && w.t < t1));
   y = rows >= 0 ? H.words[rows] + T.lyr * .26 : y + .6;
-  if (P.piano) {
+  if (P.grand) {
     const ba = ext('bass');
     H.bass = Math.max(y + .3 - Math.min(ba[0], -.4), 7);
     H.bot = H.bass + Math.max(ba[1], 4.3) + .2;
@@ -570,11 +611,11 @@ function breaks(N, n, w, good) {
 }
 
 const KEEP = 1.08;                        // how much larger the notes must get before the bars move to other lines
-// o: view ('piano' or 'lead'), semis, verses [numbers from 0], chords, width and height in pixels, measure,
+// o: view ('piano', 'easy' or 'lead'), semis, verses [numbers from 0], chords, width and height in pixels, measure,
 //    minSpace and maxSpace (pixels a staff space may be), minLyric (pixels the words may be), keep (the number of
 //    systems on the screen now, when only its size has changed)
 function layout(song, o) {
-  const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = o.view === 'lead' ? 2.15 : 1.75;
+  const P = prepare(song, o), N = song.bars.length, least = o.view === 'lead' ? 1.9 : 1.1, chd = P.pair ? 1.75 : 2.15;
   // the bar lines nearest the ends of phrases: a phrase that starts late in a bar leaves its first note or two behind
   const phraseEnds = new Set(song.phrases.map(p => {
     const k = song.bars.findIndex(b => p.t1 > b.t0 && p.t1 <= b.t1), b = song.bars[k];
@@ -598,7 +639,7 @@ function layout(song, o) {
     }
     return kept && best.s < kept.s * KEEP ? kept : best;
   };
-  let lyr = o.view === 'lead' ? 2.15 : 2, best = solve(lyr);
+  let lyr = P.pair ? 2 : 2.15, best = solve(lyr);
   // small screens: the words may grow against the notes until they can be read
   const want = clamp((o.minLyric || 0) / best.s, lyr, lyr * 1.3);
   if (want > lyr + .05) best = solve(lyr = want);
@@ -630,7 +671,7 @@ function draw(L, o = {}) {
   const text = (cls, x, y, size, str, extra = '') => `<text class="${cls}" transform="translate(${r2(x)} ${r2(y)}) scale(.05)" style="font-size:${r2(size * 20)}px"${extra}>${esc(str)}</text>`;
   for (const S of L.systems) {
     const t0 = song.bars[S.i].t0, t1 = song.bars[S.j - 1].t1, g = [], end = S.pre + S.m.w, X = n => S.pre + S.m.x[P.at.get(n.t) - S.m.a];
-    const staves = P.piano ? [['treble', 0], ['bass', S.H.bass]] : [['treble', 0]], foot = staves.at(-1)[1] + 4;
+    const staves = P.grand ? [['treble', 0], ['bass', S.H.bass]] : [['treble', 0]], foot = staves.at(-1)[1] + 4;
     for (const [name, sy] of staves) {
       const St = STAFF[name], f = ABC.FIFTHS[P.sh.key];
       g.push('<g class="staff">'); for (let l = 0; l < 5; l++) g.push(rect(0, sy + l - .05, end, .1)); g.push('</g>');
@@ -642,7 +683,7 @@ function draw(L, o = {}) {
       }
     }
     // bar lines stop at each staff, so they never cross the words
-    if (P.piano) { g.push(rect(-.08, 0, .16, foot)); const k = foot / GL.brace.box[3]; g.push(`<use href="#m-brace" transform="translate(-1.05 ${r2(foot)}) scale(${r2(Math.min(k * .7, 2.7))} ${r2(k)})"/>`); }
+    if (P.grand) { g.push(rect(-.08, 0, .16, foot)); const k = foot / GL.brace.box[3]; g.push(`<use href="#m-brace" transform="translate(-1.05 ${r2(foot)}) scale(${r2(Math.min(k * .7, 2.7))} ${r2(k)})"/>`); }
     S.m.bars.forEach((x, k) => {
       const last = S.i + k + 1 === song.bars.length;
       for (const [, sy] of staves) {
@@ -656,7 +697,7 @@ function draw(L, o = {}) {
       if (b.notes[0].t < t0 || b.notes[0].t >= t1) continue;
       const ns = b.notes, d = b.up ? -1 : 1, sx = n => X(n) + n.dx + (b.up ? HEAD - STEM / 2 : STEM / 2);
       const x0 = sx(ns[0]), x1 = sx(ns.at(-1)), slope = clamp((ns.at(-1).y - ns[0].y) * .4, -1, 1) / (x1 - x0);
-      const need = P.piano ? 2.35 : 2.9, y0 = d * Math.max(...ns.map(n => d * (n.y - slope * (sx(n) - x0)) + need + (ns.some(m => m.n === 16) ? .25 : 0)));
+      const need = P.pair ? 2.35 : 2.9, y0 = d * Math.max(...ns.map(n => d * (n.y - slope * (sx(n) - x0)) + need + (ns.some(m => m.n === 16) ? .25 : 0)));
       const at = x => y0 + slope * (x - x0), off = offY(ns[0], S);
       const bar = (xa, xb, lvl) => { const ya = at(xa) - d * lvl * .75 + off, yb = at(xb) - d * lvl * .75 + off, h = -d * BEAM; g.push(`<path d="M${r2(xa)} ${r2(ya)}L${r2(xb)} ${r2(yb)}V${r2(yb + h)}L${r2(xa)} ${r2(ya + h)}Z"/>`); };
       bar(x0 - STEM / 2, x1 + STEM / 2, 0);
@@ -678,13 +719,13 @@ function draw(L, o = {}) {
       if (n.n >= 8 && !n.beam) h.push(use(`flag${n.n}${n.up ? 'u' : 'd'}`, n.up ? x + HEAD - STEM : x, off + n.tip));
       if (!n.shared) h.push(use(n.n === 1 ? 'whole' : n.n === 2 ? 'half' : 'black', x, y));
       if (n.acc) h.push(use(n.acc, X(n) + n.accX, y));
-      if (n.dotX) h.push(use('dot', X(n) + n.dotX, y + (Number.isInteger(n.y) ? (n.up || !P.piano ? -.5 : .5) : 0)));
+      if (n.dotX) h.push(use('dot', X(n) + n.dotX, y + (Number.isInteger(n.y) ? (n.up || !P.pair ? -.5 : .5) : 0)));
       g.push(`<g class="n" data-t="${n.t}" data-e="${n.t + n.dur}" data-v="${n.v}">${h.join('')}</g>`);
       if (n.tie) { const m = P.list.find(m => m.v === n.v && m.t === n.t + n.dur); const xb = m && m.t < t1 ? X(m) : end; g.push(curve(x + HEAD + .1, xb - .1, y + (n.up ? -.6 : .6), y + (n.up ? -.6 : .6), n.up ? -.7 : .7)); }
     }
     for (const sl of P.slurs) {
       const ns = sl.notes; if (ns[0].t < t0 || ns[0].t >= t1) continue;
-      const over = P.piano || !ns.every(n => n.up), here = ns.filter(n => n.t < t1), e = n => {
+      const over = P.pair || !ns.every(n => n.up), here = ns.filter(n => n.t < t1), e = n => {
         const tip = n.beam ? n.beamTip : n.tip; return over ? (n.up ? tip - .45 : n.y - .85) : n.y + SLUR_UNDER; };
       const xa = X(ns[0]) + (over && ns[0].up ? HEAD : HEAD / 2), lastN = here.at(-1), xb = here.length < ns.length ? end : X(lastN) + (over && lastN.up ? HEAD : HEAD / 2);
       const d = over ? -1 : 1, ya = e(ns[0]), yb = e(lastN), mid = here.slice(1, -1).map(e), peak = mid.length ? Math.max(...mid.map(v => d * v)) - Math.max(d * ya, d * yb) : 0;
@@ -2642,7 +2683,7 @@ const songs = window.SONGS.map(([id, text]) => ABC.parse(text, id)), byId = Obje
 const sheet = $('sheet');
 
 // ---- what is chosen: kept between visits, and in the address so a song can be sent in the key it's wanted in ----
-const VIEWS = ['piano', 'lead', 'words'], S = { song: songs[0].id, view: 'piano', chords: true, dark: null, per: {} };   // dark: null follows the device
+const VIEWS = ['piano', 'easy', 'lead', 'words'], S = { song: songs[0].id, view: 'piano', chords: true, dark: null, per: {} };   // dark: null follows the device
 const near = d => ((d + 6) % 12 + 12) % 12 - 6;  // the nearest way to a key: down 6 to up 5 semitones
 const stepsTo = (id, key) => near(ABC.KEYS.indexOf(key) - ABC.pc(byId[id].key));
 const mine = id => S.per[id] ||= { semis: 0, verse: 0, tempo: 100 };
@@ -2865,7 +2906,7 @@ function audio() {
   out.connect(lim).connect(ac.destination);
   piano = Instruments.piano.create(ac, { out, seed: 12 });
 }
-const reach = () => { const song = byId[S.song], d = mine(S.song).semis, m = Object.values(song.voices).flat().filter(n => !n.rest).map(n => n.midi + d); return [Math.min(...m), Math.max(...m)]; };
+const reach = () => { const song = byId[S.song], d = mine(S.song).semis, m = [...Object.values(song.voices).flat().filter(n => !n.rest).map(n => n.midi + d), ...ABC.leftHand(song, ABC.shift(song.key, d)).flatMap(c => c.notes.map(n => n.midi))]; return [Math.min(...m), Math.max(...m)]; };
 // the notes are worked out a few at a time while nothing else is happening, so Play usually starts at once
 function warm(then) {
   const me = ++warming, [lo, hi] = reach();
@@ -2890,13 +2931,15 @@ function start() {
     const twin = ev.find(e => e.t === n.t && e.midi === midi);
     if (twin) { twin.dur = Math.max(twin.dur, n.dur); twin.vel = Math.max(twin.vel, VEL[v]); } else ev.push({ t: n.t, midi, dur: n.dur, vel: VEL[v], tune: v === 'S' && n.dur });
   }
+  for (const c of ABC.leftHand(song, ABC.shift(song.key, me.semis))) for (const n of c.notes) ev.push({ t: c.t, midi: n.midi, dur: c.dur, vel: .36, hand: true });   // the easy view's left hand
   ev.sort((a, b) => a.t - b.t || a.midi - b.midi);
   const at = ac.currentTime + .12, r = run = { song, spt, at, i: 0, ev, end: at + song.len * spt };
   document.body.classList.add('playing'); $('play').setAttribute('aria-label', 'Stop');
   const pump = () => {
     if (run !== r) return;
     while (r.i < ev.length && r.at + ev[r.i].t * spt < ac.currentTime + .4) {
-      const e = ev[r.i++], dur = S.view === 'lead' ? e.tune : e.dur;   // the tune view plays the tune alone, also when it's chosen halfway
+      const e = ev[r.i++], easy = S.view === 'easy';
+      const dur = e.hand ? easy && e.dur : easy || S.view === 'lead' ? e.tune : e.dur;   // what the view shows, also when it's changed halfway
       if (dur) { piano.note(r.at + e.t * spt, e.midi, e.vel, dur * spt * .97 + (e.t + dur >= song.len ? .9 : .02)); e.played = true; }
     }
     if (ac.currentTime > r.end + .8) return stop(false);

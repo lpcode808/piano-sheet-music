@@ -48,15 +48,17 @@ const PHONE = { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile:
       await p.evaluate(() => { location.hash = '#hark-the-herald-F#-lead-1'; }); await p.waitForTimeout(200); ok(/ in G♭$/.test(await title(p)), `F# in an address is G♭: ${await title(p)}`);
     },
     async parts() {
-      const p = await open(TABLET, '#joy-to-the-world-D-lead-1'), heard = () => p.evaluate(() => { const l = __carols.run.ev.filter(e => e.played); return [l.length, l.filter(e => !e.tune).length]; });
+      const p = await open(TABLET, '#joy-to-the-world-D-lead-1'), heard = () => p.evaluate(() => { const l = __carols.run.ev.filter(e => e.played); return [l.length, l.filter(e => !e.tune && !e.hand).length, l.filter(e => e.hand).length]; });
       await p.click('#play'); await playing(p); await p.waitForTimeout(1500); const a = await heard(); await p.click('[data-view=piano]'); await p.waitForTimeout(1500); const b = await heard(); await p.click('[data-view=lead]'); await p.waitForTimeout(700); const c = await heard(); await p.waitForTimeout(1500); const d = await heard();
-      ok(a[0] > 1 && !a[1], `the tune view plays the tune alone (${a})`); ok(b[1] > 3, `going to the piano view while it plays brings in the other parts (${b})`); ok(d[0] > c[0] && d[1] === c[1], `and going back leaves the tune again (${c} to ${d})`);
+      ok(a[0] > 1 && !a[1] && !a[2], `the tune view plays the tune alone (${a})`); ok(b[1] > 3, `going to the piano view while it plays brings in the other parts (${b})`); ok(d[0] > c[0] && d[1] === c[1], `and going back leaves the tune again (${c} to ${d})`);
+      await p.click('#play'); await p.click('[data-view=easy]'); await p.click('#play'); await playing(p); await p.waitForTimeout(2500); const e = await heard(), n = await p.evaluate(() => [...document.querySelectorAll('.n.on')].map(e => e.dataset.v).sort().join(''));
+      ok(!e[1] && e[2] >= 6 && e[2] % 3 === 0 && e[0] > e[2], `the easy view plays the tune and three-note chords, and nothing else (${e})`); ok(n === 'LLLS', `and lights them (${n})`);
     },
     async lengths() {                             // every written note is played, once, for as long as it is written
       const p = await open(LAPTOP); const wrong = await p.evaluate(async () => {
         const C = __carols, out = [];
         for (const s of C.songs) {
-          C.setSong(s.id); C.setView('piano'); C.start(); while (!C.run) await new Promise(r => setTimeout(r, 30)); const ev = C.run.ev; C.stop();
+          C.setSong(s.id); C.setView('piano'); C.start(); while (!C.run) await new Promise(r => setTimeout(r, 30)); const ev = C.run.ev.filter(e => !e.hand); C.stop();
           for (const v of 'SATB') { const l = s.voices[v]; l.forEach((n, i) => { if (n.rest || n.tied) return; let d = n.dur; for (let k = i + 1; l[k]?.tied; k++) d += l[k].dur; const e = ev.find(e => e.t === n.t && e.midi === n.midi); if (!e || e.dur < d) out.push(`${s.id} ${v} at ${n.t}: ${e ? e.dur : 'nothing'} for ${d}`); }); }
         } return out; });
       ok(!wrong.length, `every note is played for its written length ${wrong}`);
