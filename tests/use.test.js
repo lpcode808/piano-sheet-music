@@ -47,6 +47,11 @@ const PHONE = { viewport: { width: 390, height: 664 }, hasTouch: true, isMobile:
       await p.evaluate(() => { location.hash = '#joy-to-the-world-F-piano-1'; }); await p.waitForTimeout(200); ok(await p.evaluate(() => !window.__carols.run), 'a new address stops the song that was playing');
       await p.evaluate(() => { location.hash = '#hark-the-herald-F#-lead-1'; }); await p.waitForTimeout(200); ok(/ in G♭$/.test(await title(p)), `F# in an address is G♭: ${await title(p)}`);
     },
+    async parts() {
+      const p = await open(TABLET, '#joy-to-the-world-D-lead-1'), heard = () => p.evaluate(() => { const l = __carols.run.ev.filter(e => e.played); return [l.length, l.filter(e => !e.tune).length]; });
+      await p.click('#play'); await playing(p); await p.waitForTimeout(1500); const a = await heard(); await p.click('[data-view=piano]'); await p.waitForTimeout(1500); const b = await heard(); await p.click('[data-view=lead]'); await p.waitForTimeout(700); const c = await heard(); await p.waitForTimeout(1500); const d = await heard();
+      ok(a[0] > 1 && !a[1], `the tune view plays the tune alone (${a})`); ok(b[1] > 3, `going to the piano view while it plays brings in the other parts (${b})`); ok(d[0] > c[0] && d[1] === c[1], `and going back leaves the tune again (${c} to ${d})`);
+    },
     async lengths() {                             // every written note is played, once, for as long as it is written
       const p = await open(LAPTOP); const wrong = await p.evaluate(async () => {
         const C = __carols, out = [];

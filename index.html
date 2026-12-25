@@ -2881,21 +2881,24 @@ function warm(then) {
 }
 const VEL = { S: .62, A: .4, T: .42, B: .5 };
 function start() {
-  const song = byId[S.song], me = mine(S.song), voices = S.view === 'piano' ? ['S', 'A', 'T', 'B'] : S.view === 'lead' ? ['S'] : ['S', 'A', 'T', 'B'];
+  const song = byId[S.song], me = mine(S.song);
   const spt = 60 / (song.bpm * me.tempo / 100) / song.beat, ev = [];
-  for (const v of voices) for (const n of song.voices[v]) {
+  for (const v of ['S', 'A', 'T', 'B']) for (const n of song.voices[v]) {        // the tune first: tune is how long it holds a note
     if (n.rest) continue;
     const midi = n.midi + me.semis;
     if (n.tied) { const e = ev.findLast(e => e.midi === midi && e.t < n.t); e.dur = Math.max(e.dur, n.t + n.dur - e.t); continue; }   // held on, not struck again
     const twin = ev.find(e => e.t === n.t && e.midi === midi);
-    if (twin) { twin.dur = Math.max(twin.dur, n.dur); twin.vel = Math.max(twin.vel, VEL[v]); } else ev.push({ t: n.t, midi, dur: n.dur, vel: VEL[v] });
+    if (twin) { twin.dur = Math.max(twin.dur, n.dur); twin.vel = Math.max(twin.vel, VEL[v]); } else ev.push({ t: n.t, midi, dur: n.dur, vel: VEL[v], tune: v === 'S' && n.dur });
   }
   ev.sort((a, b) => a.t - b.t || a.midi - b.midi);
   const at = ac.currentTime + .12, r = run = { song, spt, at, i: 0, ev, end: at + song.len * spt };
   document.body.classList.add('playing'); $('play').setAttribute('aria-label', 'Stop');
   const pump = () => {
     if (run !== r) return;
-    while (r.i < ev.length && r.at + ev[r.i].t * spt < ac.currentTime + .4) { const e = ev[r.i++]; piano.note(r.at + e.t * spt, e.midi, e.vel, e.dur * spt * .97 + (e.t + e.dur >= song.len ? .9 : .02)); }
+    while (r.i < ev.length && r.at + ev[r.i].t * spt < ac.currentTime + .4) {
+      const e = ev[r.i++], dur = S.view === 'lead' ? e.tune : e.dur;   // the tune view plays the tune alone, also when it's chosen halfway
+      if (dur) { piano.note(r.at + e.t * spt, e.midi, e.vel, dur * spt * .97 + (e.t + dur >= song.len ? .9 : .02)); e.played = true; }
+    }
     if (ac.currentTime > r.end + .8) return stop(false);
     r.timer = setTimeout(pump, 60);
   };
