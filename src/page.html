@@ -32,7 +32,7 @@
   <div class="key" role="group" aria-label="Key">
     <button class="step" id="down" aria-label="Down a semitone">−</button>
     <button class="keyname" id="keyname" aria-expanded="false" aria-controls="pick"></button>
-    <div class="pick" id="pick"><div class="head"><p id="range"></p><button id="picked">Done</button></div><div class="keys" id="keys"></div></div>
+    <div class="pick" id="pick" role="region" aria-label="Key picker"><div class="head"><p id="range"></p><button id="picked">Done</button></div><div class="keys" id="keys"></div></div>
     <button class="step" id="up" aria-label="Up a semitone">+</button>
   </div>
   <div class="verse" id="verse" role="group" aria-label="Verse"></div>
@@ -48,6 +48,7 @@
   </div>
 </dialog>
 <section id="print" aria-hidden="true"></section>
+<div class="sr" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>{{songs}}</script>
 <script>{{abc}}</script>
 <script>{{glyphs}}</script>
