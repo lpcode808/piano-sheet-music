@@ -57,7 +57,7 @@ svg.i{width:20px;height:20px;fill:currentColor;display:block}
 .keys{position:relative;display:flex;height:112px;border:1px solid var(--quiet);border-radius:4px 4px 8px 8px;overflow:hidden}
 .keys button{font-weight:600;font-size:15px;position:relative}
 .keys .w{flex:1;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px}
-.keys .w+.w{border-left:1px solid var(--quiet)}
+.keys .w~.w{border-left:1px solid var(--quiet)}
 .keys .k{position:absolute;top:0;width:10.2%;height:60%;background:var(--black-key);color:var(--black-ink);transform:translateX(-50%);border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:13px;z-index:1}
 .keys [aria-pressed=true]{background:var(--on);color:var(--on-ink)}
 .keys .home::after{content:"";position:absolute;top:7px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
@@ -125,12 +125,13 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
 @media (max-width:350px){ .top,.bar{padding-inline:6px;gap:4px}.key{gap:0}.step{width:40px}.keyname{min-width:62px}.vnext{min-width:0;padding:0 8px;font-size:14px}.seg button{min-width:0;padding:0 7px} }
 @media (max-height:430px){ .top,.bar{min-height:46px;padding-block:1px} }
 
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 #print{display:none}
 @page{margin:.5in}
 @media print{
   :root,:root.night{--paper:#fff;--ink:#000;--quiet:#333;--staff:#222;--now:transparent;--on:#000;color-scheme:light}
   body{display:block;height:auto;overflow:visible}
-  .top,.bar,#sheet,dialog{display:none!important}
+  .top,.bar,#sheet,dialog,.sr{display:none!important}
   #print{display:block}
   #print h1{font:400 25px/1.1 "Carol Bold",var(--serif);text-align:center;margin:0 0 5px}
   #print .words{height:auto}

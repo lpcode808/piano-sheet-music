@@ -76,7 +76,7 @@ svg.i{width:20px;height:20px;fill:currentColor;display:block}
 .keys{position:relative;display:flex;height:112px;border:1px solid var(--quiet);border-radius:4px 4px 8px 8px;overflow:hidden}
 .keys button{font-weight:600;font-size:15px;position:relative}
 .keys .w{flex:1;border-radius:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px}
-.keys .w+.w{border-left:1px solid var(--quiet)}
+.keys .w~.w{border-left:1px solid var(--quiet)}
 .keys .k{position:absolute;top:0;width:10.2%;height:60%;background:var(--black-key);color:var(--black-ink);transform:translateX(-50%);border-radius:0 0 5px 5px;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font-size:13px;z-index:1}
 .keys [aria-pressed=true]{background:var(--on);color:var(--on-ink)}
 .keys .home::after{content:"";position:absolute;top:7px;left:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
@@ -144,12 +144,13 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
 @media (max-width:350px){ .top,.bar{padding-inline:6px;gap:4px}.key{gap:0}.step{width:40px}.keyname{min-width:62px}.vnext{min-width:0;padding:0 8px;font-size:14px}.seg button{min-width:0;padding:0 7px} }
 @media (max-height:430px){ .top,.bar{min-height:46px;padding-block:1px} }
 
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);clip-path:inset(50%);white-space:nowrap;border:0}
 #print{display:none}
 @page{margin:.5in}
 @media print{
   :root,:root.night{--paper:#fff;--ink:#000;--quiet:#333;--staff:#222;--now:transparent;--on:#000;color-scheme:light}
   body{display:block;height:auto;overflow:visible}
-  .top,.bar,#sheet,dialog{display:none!important}
+  .top,.bar,#sheet,dialog,.sr{display:none!important}
   #print{display:block}
   #print h1{font:400 25px/1.1 "Carol Bold",var(--serif);text-align:center;margin:0 0 5px}
   #print .words{height:auto}
@@ -174,7 +175,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
   <div class="key" role="group" aria-label="Key">
     <button class="step" id="down" aria-label="Down a semitone">−</button>
     <button class="keyname" id="keyname" aria-expanded="false" aria-controls="pick"></button>
-    <div class="pick" id="pick"><div class="head"><p id="range"></p><button id="picked">Done</button></div><div class="keys" id="keys"></div></div>
+    <div class="pick" id="pick" role="region" aria-label="Key picker"><div class="head"><p id="range"></p><button id="picked">Done</button></div><div class="keys" id="keys"></div></div>
     <button class="step" id="up" aria-label="Up a semitone">+</button>
   </div>
   <div class="verse" id="verse" role="group" aria-label="Verse"></div>
@@ -190,6 +191,7 @@ dialog::backdrop{background:rgba(10,10,8,.45)}
   </div>
 </dialog>
 <section id="print" aria-hidden="true"></section>
+<div class="sr" id="status" role="status" aria-live="polite" aria-atomic="true"></div>
 <script>window.SONGS = [["joy-to-the-world","X:1\nT:Joy to the World\nC:Words: Isaac Watts, 1719\nC:Tune: Antioch, from Handel\nC:Setting: Lowell Mason, 1836\nM:2/4\nL:1/4\nQ:1/4=80\nK:D\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy D | D | D A | D | G | A | D |\n%%easy D | D | D | D | D | D |\n%%easy A | A | D | D | D A | D\n%\n[V:S] \"D\"d c3/4B// | A3/2 \"Em/G\"G/ | \"D/A\"F \"A7\"E | \"D\"D3/2\nw: Joy to the world! the Lord is come;\nw: Joy to the earth! the Sav-ior reigns;\nw: No more let sins and sor-rows grow,\nw: He rules the world with truth and grace,\n[V:A] F A3/4G// | F3/2 E/ | D C | D3/2\n[V:T] D D3/4D// | D3/2 B,/ | A,3/2 G,/ | F,3/2\n[V:B] D, D,3/4D,// | D,3/2 G,,/ | A,, A,, | D,3/2\n%\n[V:S] \"D/F#\"A/ | \"G\"B3/2 B/ | \"A\"c3/2 c/ | \"D\"d3/2\nw: Let earth re-ceive her King;\nw: Let men their songs em-ploy;\nw: Nor thorns in-fest the ground;\nw: And makes the na-tions prove\n[V:A] D/ | G3/2 G/ | E3/2 E/ | F3/2\n[V:T] D/ | D3/2 D/ | A,3/2 A,/ | A,3/2\n[V:B] F,/ | G,3/2 G,/ | A,3/2 A,/ | D,3/2\n%\n[V:S] d/ | (d/c/) (B/A/) | (A3/4G//F/) d/ | (d/c/) (B/A/) | (A3/4G//F/)\nw: Let ev-_'ry_ heart__ pre-pare_ Him_ room,__\nw: While fields_ and_ floods,__ rocks, hills,_ and_ plains__\nw: He comes_ to_ make__ His bless-_ings_ flow__\nw: The glo-_ries_ of__ His right-_eous-_ness,__\n[V:A] F/ | (F/A/) (G/F/) | (F3/4E//D/) F/ | (F/A/) (G/F/) | (F3/4E//D/)\n[V:T] A,/ | A, D | D3/2 A,/ | A, D | D3/2\n[V:B] D,/ | D, D, | D,3/2 D,/ | D, D, | D,3/2\n%\n[V:S] F/ | F/F/F/(F//G//) | A3/2 (G//F//) | \"A\"E/E/E/(E//F//) | \"A7\"G3/2\nw: And heav'n and na-ture_ sing, And_ heav'n and na-ture_ sing,\nw: Re-peat the sound-ing_ joy, Re-_peat the sound-ing_ joy,\nw: Far as the curse is_ found, Far_ as the curse is_ found,\nw: And won-ders of His_ love, And_ won-ders of His_ love,\n[V:A] D/ | D/D/D/(D//E//) | F3/2 (E//D//) | C/C/C/(C//D//) | E3/2\n[V:T] z/ | z3/2 A,/ | A,/A,/A,/A,/ | A,2 | A,3/2\n[V:B] z/ | z3/2 D,/ | D,/D,/D,/D,/ | A,3/2 A,,/ | A,,/A,,/A,,/\n%\n[V:S] (F//E//) | \"D\"(D/d) \"G/D\"B/ | \"D\"(A3/4G//F/) \"Em/G\"G/ | \"D/A\"F \"A7\"E | \"D\"D2 |]\nw: And_ heav'n,_ and heav'n__ and na-ture sing.\nw: Re-_peat,_ re-peat__ the sound-ing joy.\nw: Far_ as,_ far as__ the curse is found.\nw: And_ won-_ders, won-__ders of His love.\n[V:A] (D//C//) | (D/F) G/ | (F3/4E//D/) E/ | D C | D2 |]\n[V:T] (A,//G,//) | (F,/A,) D/ | D3/2 B,/ | A, (A,/G,/) | F,2 |]\n[V:B] A,,/ | D,3/2 D,/ | D,3/2 G,,/ | A,, A,, | D,2 |]\n"],["silent-night","X:2\nT:Silent Night\nC:Words: Joseph Mohr, 1816; tr. John F. Young, 1859\nC:Tune: Stille Nacht, Franz Gruber, 1818\nC:Setting: Concordia Kinderchöre, 1908\nM:6/8\nL:1/4\nQ:3/8=46\nK:Bb\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy Bb | Bb | F | Bb | Eb | Bb | Eb | Bb |\n%%easy F | Bb | Bb F | Bb\n%\n[V:S] \"Bb\"(F3/4G//)F/ D3/2 | (F3/4G//)F/ D3/2 |\nw: Si-_lent night, ho-_ly night,\nw: Si-_lent night, ho-_ly night,\nw: Si-_lent night, ho-_ly night,\n[V:A] (D3/4E//)D/ B,3/2 | (D3/4E//)D/ B,3/2 |\n[V:T] F, F,/ F,3/2 | F, F,/ F,3/2 |\n[V:B] B,, B,,/ B,,3/2 | B,, B,,/ B,,3/2 |\n%\n[V:S] \"F7\"c c/ A3/2 | \"Bb\"B B/ F3/2 |\nw: All is calm, all is bright\nw: Shep-herds quake at the sight;\nw: Son of God, love's pure light\n[V:A] E E/ E3/2 | D D/ D3/2 |\n[V:T] A, A,/ C3/2 | B, B,/ B,3/2 |\n[V:B] F, F,/ F,3/2 | B,, B,,/ B,,3/2 |\n%\n[V:S] \"Eb\"G G/ (B3/4A//)G/ | \"Bb\"F3/4G//F/ D3/2 |\nw: Round yon vir-_gin moth-er and Child.\nw: Glo-ries stream_ from heav-en a-far,\nw: Ra-diant beams_ from Thy ho-ly face\n[V:A] E E/ (G3/4F//)E/ | D3/4E//D/ B,3/2 |\n[V:T] B, B,/ B, B,/ | B,3/4B,//B,/ B,3/2 |\n[V:B] E, E,/ E, E,/ | B,,3/4B,,//B,,/ B,,3/2 |\n%\n[V:S] \"Eb\"G G/ B3/4A//G/ | \"Bb\"F3/4G//F/ D3/2 |\nw: Ho-ly In-fant, so ten-der and mild,\nw: Heav'n-ly hosts_ sing Al-le-lu-ia;\nw: With the dawn_ of re-deem-ing grace,\n[V:A] E E/ G3/4F//E/ | D3/4E//D/ B,3/2 |\n[V:T] B, B,/ B,3/4B,//B,/ | B,3/4B,//B,/ B,3/2 |\n[V:B] E, E,/ E,3/4E,//E,/ | B,,3/4B,,//B,,/ B,,3/2 |\n%\n[V:S] \"F7\"c c/ e3/4c//A/ | \"Bb\"(B3/2 d3/2) |\nw: Sleep in heav-en-ly peace,_\nw: Christ the Sav-ior is born,_\nw: Je-sus, Lord, at Thy birth,_\n[V:A] F F/ F3/4F//F/ | F3 |\n[V:T] A, A,/ A,3/4A,//E/ | (D3/2 B,3/2) |\n[V:B] F, F,/ F,3/4F,//F,/ | B,3 |\n%\n[V:S] \"Bb/D\"(B/F/)D/ \"F7\"F3/4E//C/ | \"Bb\"B,3 |]\nw: Sleep_ in heav-en-ly peace.\nw: Christ_ the Sav-ior is born!\nw: Je-_sus, Lord, at Thy birth.\n[V:A] B, B,/ A,3/4A,//A,/ | B,3 |]\n[V:T] F, F,/ F,3/4F,//E,/ | D,3 |]\n[V:B] D, B,,/ F,,3/4F,,//F,,/ | B,,3 |]\n"],["o-come-all-ye-faithful","X:3\nT:O Come, All Ye Faithful\nC:Words: Latin, 18th c.; tr. Frederick Oakeley, 1841\nC:Tune: Adeste Fideles, John F. Wade, c. 1743\nC:Setting: A Hymnal (Episcopal), 1916\nM:4/4\nL:1/4\nQ:1/4=100\nK:G\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy z | G | D | G | G | Em D | D | D A | D |\n%%easy G | D G | D Em | D . . G |\n%%easy G | G | G | G | C D | D C | G D | G\n%\n[V:S] \"G\"G | G2 D G | \"D/F#\"A2 D2 |\nw: O come, all ye faith-ful,\nw: Sing, choirs_ of an-gels,\nw: Yea, Lord,_ we greet Thee,\n[V:A] D | D2 D D | D2 D2 |\n[V:T] B, | B,2 B, B, | A,2 A,2 |\n[V:B] G, | G,2 B, G, | F,2 F,2 |\n%\n[V:S] \"G\"B \"D/F#\"A \"G\"B \"C\"c | \"G/D\"B2 \"D\"A\nw: Joy-ful and tri-um-phant,\nw: Sing in ex-ul-ta-tion,\nw: Born this hap-py morn-ing;\n[V:A] D D D E | D2 D\n[V:T] G, A, G, G, | G,2 F,\n[V:B] G, F, G, C, | D,2 D,\n%\n[V:S] \"Em\"G | G2 \"D\"F \"A\"E | \"D\"(F \"G/B\"G) \"D/F#\"A \"Em7/G\"B | \"D/A\"F2 \"A7\"(E3/2 D/) | \"D\"D3 z |\nw: O come ye, O come_ ye to Beth-le-_hem;\nw: O sing, all ye cit-i-zens of heav'n a-_bove:\nw: Je-_sus, to Thee_ be_ glo-ry_ giv'n;\n[V:A] B, | (B, ^C) D ^C | D D D D | D2 (^C3/2 D/) | D3 z |\n[V:T] G, | G,2 A, A, | A, G, F, E, | A,2 (G,3/2 F,/) | F,3 z |\n[V:B] E, | E,2 D, A,, | D, B,, F,, G,, | A,,2 (A,,3/2 D,/) | D,3 z |\n%\n[V:S] \"G/B\"d2 \"Am\"c \"G\"B | \"Am7\"c2 \"G\"B2 |\nw: Come and be-hold Him,\nw: Glo-ry to God,_\nw: Word of the Fa-ther,\n[V:A] D2 (E/F/) G | (G \"D7/A\"F) G2 |\n[V:T] B,2 C D | C2 D2 |\n[V:B] B,2 A, G, | A,2 G,2 |\n%\n[V:S] \"D/F#\"A \"G\"B \"Em\"G \"Am/C\"A | \"D\"(F3/2 E/) D\nw: Born the King of an-_gels;\nw: Glo-ry in the high-_est;\nw: Now in flesh ap-pear-_ing;\n[V:A] D D E E | D2 D\n[V:T] A, G, B, C | (A,3/2 G,/) F,\n[V:B] F, G, E, C, | D,2 D,\n%\n[V:S] \"G/B\"G | G \"D/A\"F \"G/B\"G \"D7/C\"A | \"G/B\"G2 D\nw: O come, let us a-dore Him,\n[V:A] D | D4 | D3\n[V:T] B, | B, A, B, C | B,3\n[V:B] B, | B, A, B, C | B,3\n%\n[V:S] \"G\"B | B \"D/F#\"A \"G\"B \"D7/A\"c | \"G\"B2 \"D/F#\"A\nw: O come, let us a-dore Him,\n[V:A] D | D D D D | D2 D\n[V:T] G, | G, F, G, A, | G,2 F,\n[V:B] G, | G, F, G, A, | G,2 F,\n%\n[V:S] \"G\"B | \"D7/A\"c \"G\"B \"D/F#\"A \"A7/E\"G | \"D\"F2 \"G/B\"G\nw: O come, let us a-dore Him,\n[V:A] G | F G D (D/^C/) | D2 D\n[V:T] D | D D A, A, | A,2 G,2\n[V:B] G, | A, G, F, E, | D, \"D7/C\"C, B,,\n%\n[V:S] \"C\"(c | \"G/D\"B2) \"D\"(A3/2 \"G\"G/) | G3 |]\nw: Christ_ the_ Lord.\n[V:A] E | D2- D3/2 B,/ | B,3 |]\n[V:T] | G,2 (F,3/2 G,/) | G,3 |]\n[V:B] C, | D,2 (D,3/2 G,,/) | G,,3 |]\n"],["hark-the-herald","X:4\nT:Hark! The Herald Angels Sing\nC:Words: Charles Wesley, 1739, alt.\nC:Tune: Mendelssohn, 1840\nC:Setting: William H. Cummings, 1857\nM:4/4\nL:1/4\nQ:1/4=100\nK:F\n%%score {(S A) | (T B)}\nV:S clef=treble\nV:A clef=treble\nV:T clef=bass\nV:B clef=bass\n%%easy F | F C | F | C F | F | Dm G | C | G C |\n%%easy F | C | F | C | Bb | Gm | C F | F |\n%%easy Bb | Gm | C F | F C F .\n%\n[V:S] \"F\"C F F3/2 \"C\"E/ | \"F/A\"F \"F\"A \"F/C\"(A \"C\"G) |\nw: Hark! the her-ald an-gels sing,_\nw: Christ, by high-est heav'n a-dored;_\nw: Hail the heav'n‑ born Prince of Peace!_\n[V:A] C C C3/2 C/ | C F (F E) |\n[V:T] A, A, A,3/2 G,/ | F, C C2 |\n[V:B] F, F, F, C, | A,, F,, C,2 |\n%\n[V:S] \"F/A\"c \"Am\"c \"Bb\"c3/2 B/ | \"F/C\"A \"C\"G \"F\"A2 |\nw: “Glo-ry to the new-born King;\nw: Christ, the ev-er-last-ing Lord;\nw: Hail the Sun of Right-eous-ness!\n[V:A] F E D \"Gm/Bb\"G | F E F2 |\n[V:T] C C D D | C C C2 |\n[V:B] A,, A,, B,, B,, | C, C, F,2 |\n%\n[V:S] \"F\"C F F3/2 \"C\"E/ | \"Dm\"F \"F/C\"A \"G7/B\"(A G) |\nw: Peace on earth, and mer-cy mild,_\nw: Late in time be-hold Him come,_\nw: Light and life to all He brings,_\n[V:A] C C C3/2 C/ | A, F F2 |\n[V:T] A, A, A,3/2 G,/ | F, C D2 |\n[V:B] F, F, F, C, | D, C, (=B,,3/2 G,,/) |\n%\n[V:S] \"Am\"c \"G/B\"G \"C\"G3/2 E/ | \"Fmaj7\"E \"G7\"D \"C\"C2 |\nw: God and sin-ners rec-on-ciled!”\nw: Off-spring of the Vir-gin's womb.\nw: Ris'n with heal-ing in His wings.\n[V:A] E D E3/2 C/ | C =B, C2 |\n[V:T] C D C3/2 G,/ | A, F, E,2 |\n[V:B] A,, =B,, C, E, | F, G,, C,2 |\n%\n[V:S] \"C\"c c c \"F/A\"F | \"C7/E\"B \"F\"A \"F/C\"(A \"C\"G) |\nw: Joy-ful, all ye na-tions, rise,_\nw: Veiled in flesh the God-head see;_\nw: Mild He lays His glo-ry by,_\n[V:A] C C C F | G F (F E) |\n[V:T] C C C C | C C C2 |\n[V:B] C C C A, | E, F, C,2 |\n%\n[V:S] \"C\"c c c \"F/A\"F | \"C7/E\"B \"F\"A \"F/C\"(A \"C\"G) |\nw: Join the tri-umph of the skies;_\nw: Hail th'in-car-nate De-i-ty,_\nw: Born that man no more may die,_\n[V:A] C C C F | G F (F E) |\n[V:T] C C C C | C C C2 |\n[V:B] C C C A, | E, F, C,2 |\n%\n[V:S] \"Bb\"d d d c | \"Gm/Bb\"B \"D\"A \"Gm\"B2 |\nw: With th'an-gel-ic host pro-claim,\nw: Pleased as man with men to dwell,\nw: Born to raise the sons of earth,\n[V:A] B B B A | G ^F G2 |\n[V:T] D D D D | D D D2 |\n[V:B] B,, B,, B,, B,, | B,, D, G,2 |\n%\n[V:S] \"C7/Bb\"G (A/B/) \"F/A\"c3/2 \"F\"F/ | \"F/C\"F \"C\"G \"F\"A2 |\nw: “Christ is_ born in Beth-le-hem!”\nw: Je-sus,_ our Em-man-u-el.\nw: Born to_ give them sec-ond birth.\n[V:A] E E F3/2 C/ | C E F2 |\n[V:T] C C C3/2 A,/ | A, C C2 |\n[V:B] B, B, A, F, | C, C, F,2 |\n%\n[V:S] \"Bb\"d3/2 d/ d \"F/A\"c | \"Gm\"B \"D/F#\"A \"Gm\"B2 |\nw: Hark! the her-ald an-gels sing,\n[V:A] B B B A | G ^F G2 |\n[V:T] D D D C | B, A, B,2 |\n[V:B] B, B, B, A, | G, ^F, (G, \"Gm7/F\"=F,) |\n%\n[V:S] \"C/E\"G \"C7/Bb\"(A/B/) \"F/A\"c3/2 \"F\"F/ | \"F/C\"F \"C7\"G \"F\"F2 |]\nw: “Glo-ry_ to the new-born King!”\n[V:A] C E F3/2 F/ | C C C2 |]\n[V:T] C C C3/2 A,/ | A, B, A,2 |]\n[V:B] E, B, A, F, | C, C, F,2 |]\n"]];</script>
 <script>// Reads the songs: a small, strict reader for the part of ABC notation (abcnotation.com, v2.1) the songs use.
 // One file is one song: a header, then the music a phrase at a time, each phrase as one line for each voice
@@ -2793,12 +2795,18 @@ const keyEls = ABC.KEYS.map((k, i) => {
   b.onclick = () => setKey(stepsTo(S.song, k));
   return b;
 });
-$('keys').append(...keyEls.filter(b => b.className === 'w'), ...keyEls.filter(b => b.className === 'k'));
+$('keys').append(...keyEls);
 const credit = (song, what) => (song.credits.find(c => c.startsWith(what + ': ')) || '').slice(what.length + 2);
+const say = msg => { $('status').textContent = msg; };
+function setBare(on) {
+  const was = document.body.classList.contains('bare'), now = document.body.classList.toggle('bare', on);
+  if (now !== was) say(now ? 'Controls hidden' : 'Controls shown');
+}
 function buttons() {
   const song = byId[S.song], me = mine(S.song), sh = ABC.shift(song.key, me.semis);
   document.title = `${song.title} in ${ABC.spoken(sh.key)}`;
   $('song').querySelector('span').textContent = song.title;
+  $('song').setAttribute('aria-label', `Song: ${song.title}, open songs and settings`);
   for (const b of $('view').children) b.setAttribute('aria-pressed', b.dataset.view === S.view);
   $('keyname').innerHTML = `<small>Key</small>${ABC.spoken(sh.key)}`;
   $('keyname').setAttribute('aria-label', `Key of ${ABC.spoken(sh.key)}. Choose another`);
@@ -2815,10 +2823,10 @@ function buttons() {
   if (at !== false) v.querySelector(at === undefined ? '.vone' : `[data-v="${at}"]`)?.focus();
 }
 function refresh() { buttons(); draw(); keep(); }
-function setKey(semis) { stop(); mine(S.song).semis = near(semis); refresh(); }
-function setVerse(i) { mine(S.song).verse = i; refresh(); }
+function setKey(semis) { stop(); mine(S.song).semis = near(semis); refresh(); say(`Key of ${ABC.spoken(keyOf(S.song))}`); }
+function setVerse(i) { mine(S.song).verse = i; refresh(); say(i < 0 ? 'All verses' : `Verse ${i + 1}`); }
 function setView(v) { S.view = v; refresh(); }
-function setSong(id) { stop(); S.song = id; refresh(); warm(); }
+function setSong(id) { stop(); S.song = id; refresh(); warm(); say(`${byId[id].title}, key of ${ABC.spoken(keyOf(id))}`); }
 const beside = d => songs[(songs.findIndex(s => s.id === S.song) + d + songs.length) % songs.length].id;
 function pick(open) { $('pick').classList.toggle('open', open); $('keyname').setAttribute('aria-expanded', open); }
 $('down').onclick = () => setKey(mine(S.song).semis - 1);
@@ -2830,7 +2838,12 @@ const book = $('book');
 $('song').onclick = () => {
   $('list').replaceChildren(...songs.map(s => {
     const b = document.createElement('button'), t = document.createElement('b'), c = document.createElement('span'), k = document.createElement('em');
-    t.textContent = s.title; c.textContent = `${credit(s, 'Words')} · ${credit(s, 'Tune')}`; k.textContent = ABC.spoken(keyOf(s.id));
+    const w = credit(s, 'Words'), tu = credit(s, 'Tune'), key = ABC.spoken(keyOf(s.id));
+    t.textContent = s.title; c.textContent = `${w} · ${tu}`; k.textContent = key;
+    const parts = [`${s.title}, key of ${key}`];
+    if (w) parts.push(`Words: ${w.replace(/\.$/, '')}`);
+    if (tu) parts.push(`Tune: ${tu.replace(/\.$/, '')}`);
+    b.setAttribute('aria-label', parts.join('. '));
     b.setAttribute('aria-current', s.id === S.song); b.autofocus = s.id === S.song; b.append(t, c, k); b.onclick = () => { book.close(); setSong(s.id); };
     return b;
   }));
@@ -2861,7 +2874,7 @@ sheet.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) return big() ? undefined : setSong(beside(dx < 0 ? 1 : -1));
   if (Math.hypot(dx, dy) > 10) return;
   if ($('pick').classList.contains('open')) return pick(false);
-  document.body.classList.toggle('bare');
+  setBare();
 });
 sheet.addEventListener('pointercancel', () => { down = null; });
 document.addEventListener('keydown', e => {
@@ -2874,7 +2887,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'ArrowLeft' || k === 'PageUp') setSong(beside(-1));
   else if (k === '0') setVerse(-1);
   else if (/^[1-9]$/.test(k) && +k <= byId[S.song].verses.length) setVerse(+k - 1);
-  else if (k === 'f' || k === 'Escape') document.body.classList.toggle('bare', k === 'f' ? undefined : false);
+  else if (k === 'f' || k === 'Escape') setBare(k === 'f' ? undefined : false);
   else return;
   e.preventDefault();
 });

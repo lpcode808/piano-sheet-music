@@ -116,12 +116,18 @@ const keyEls = ABC.KEYS.map((k, i) => {
   b.onclick = () => setKey(stepsTo(S.song, k));
   return b;
 });
-$('keys').append(...keyEls.filter(b => b.className === 'w'), ...keyEls.filter(b => b.className === 'k'));
+$('keys').append(...keyEls);
 const credit = (song, what) => (song.credits.find(c => c.startsWith(what + ': ')) || '').slice(what.length + 2);
+const say = msg => { $('status').textContent = msg; };
+function setBare(on) {
+  const was = document.body.classList.contains('bare'), now = document.body.classList.toggle('bare', on);
+  if (now !== was) say(now ? 'Controls hidden' : 'Controls shown');
+}
 function buttons() {
   const song = byId[S.song], me = mine(S.song), sh = ABC.shift(song.key, me.semis);
   document.title = `${song.title} in ${ABC.spoken(sh.key)}`;
   $('song').querySelector('span').textContent = song.title;
+  $('song').setAttribute('aria-label', `Song: ${song.title}, open songs and settings`);
   for (const b of $('view').children) b.setAttribute('aria-pressed', b.dataset.view === S.view);
   $('keyname').innerHTML = `<small>Key</small>${ABC.spoken(sh.key)}`;
   $('keyname').setAttribute('aria-label', `Key of ${ABC.spoken(sh.key)}. Choose another`);
@@ -138,10 +144,10 @@ function buttons() {
   if (at !== false) v.querySelector(at === undefined ? '.vone' : `[data-v="${at}"]`)?.focus();
 }
 function refresh() { buttons(); draw(); keep(); }
-function setKey(semis) { stop(); mine(S.song).semis = near(semis); refresh(); }
-function setVerse(i) { mine(S.song).verse = i; refresh(); }
+function setKey(semis) { stop(); mine(S.song).semis = near(semis); refresh(); say(`Key of ${ABC.spoken(keyOf(S.song))}`); }
+function setVerse(i) { mine(S.song).verse = i; refresh(); say(i < 0 ? 'All verses' : `Verse ${i + 1}`); }
 function setView(v) { S.view = v; refresh(); }
-function setSong(id) { stop(); S.song = id; refresh(); warm(); }
+function setSong(id) { stop(); S.song = id; refresh(); warm(); say(`${byId[id].title}, key of ${ABC.spoken(keyOf(id))}`); }
 const beside = d => songs[(songs.findIndex(s => s.id === S.song) + d + songs.length) % songs.length].id;
 function pick(open) { $('pick').classList.toggle('open', open); $('keyname').setAttribute('aria-expanded', open); }
 $('down').onclick = () => setKey(mine(S.song).semis - 1);
@@ -153,7 +159,12 @@ const book = $('book');
 $('song').onclick = () => {
   $('list').replaceChildren(...songs.map(s => {
     const b = document.createElement('button'), t = document.createElement('b'), c = document.createElement('span'), k = document.createElement('em');
-    t.textContent = s.title; c.textContent = `${credit(s, 'Words')} · ${credit(s, 'Tune')}`; k.textContent = ABC.spoken(keyOf(s.id));
+    const w = credit(s, 'Words'), tu = credit(s, 'Tune'), key = ABC.spoken(keyOf(s.id));
+    t.textContent = s.title; c.textContent = `${w} · ${tu}`; k.textContent = key;
+    const parts = [`${s.title}, key of ${key}`];
+    if (w) parts.push(`Words: ${w.replace(/\.$/, '')}`);
+    if (tu) parts.push(`Tune: ${tu.replace(/\.$/, '')}`);
+    b.setAttribute('aria-label', parts.join('. '));
     b.setAttribute('aria-current', s.id === S.song); b.autofocus = s.id === S.song; b.append(t, c, k); b.onclick = () => { book.close(); setSong(s.id); };
     return b;
   }));
@@ -184,7 +195,7 @@ sheet.addEventListener('pointerup', e => {
   if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) return big() ? undefined : setSong(beside(dx < 0 ? 1 : -1));
   if (Math.hypot(dx, dy) > 10) return;
   if ($('pick').classList.contains('open')) return pick(false);
-  document.body.classList.toggle('bare');
+  setBare();
 });
 sheet.addEventListener('pointercancel', () => { down = null; });
 document.addEventListener('keydown', e => {
@@ -197,7 +208,7 @@ document.addEventListener('keydown', e => {
   else if (k === 'ArrowLeft' || k === 'PageUp') setSong(beside(-1));
   else if (k === '0') setVerse(-1);
   else if (/^[1-9]$/.test(k) && +k <= byId[S.song].verses.length) setVerse(+k - 1);
-  else if (k === 'f' || k === 'Escape') document.body.classList.toggle('bare', k === 'f' ? undefined : false);
+  else if (k === 'f' || k === 'Escape') setBare(k === 'f' ? undefined : false);
   else return;
   e.preventDefault();
 });
